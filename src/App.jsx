@@ -47,7 +47,6 @@ function App() {
     {
       role: "Finance Lead",
       org: "Marble",
-      url: "https://withmarble.ai",
       period: "August 2025 — Present",
       location: "San Francisco, CA",
       work: [
