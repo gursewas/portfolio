@@ -931,7 +931,7 @@ function site({ r, P }) {
       ))}
       <path d={smooth(blob(r, cx, cy, a + 110, b + 100, 0.04), true)} className="dw-f" strokeDasharray="3 5" />
       <T x={cx + 12} y={440} s={8}>ENTRY</T>
-      <T x={46} y={70} s={9} c="dw-strong">{`${lots.length} RESIDENTIAL LOTS · 38% OPEN SPACE`}</T>
+      <T x={46} y={70} s={9} c="dw-strong">RESIDENTIAL NEIGHBORHOOD · 38% OPEN SPACE</T>
       <T x={46} y={84} s={8}>- - - PERIMETER TRAIL</T>
     </>
   );
