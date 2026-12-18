@@ -1,19 +1,75 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import profileImg from "./assets/profile.png";
 
-function App() {
+const NAV_ITEMS = ["Home", "Experience", "Projects", "Tools", "About", "Contact"];
+
+// Personal projects listed on /projects. Same shape as the tools below.
+const personalProjects = [];
+
+// Rendered at "/" (page="home") and "/projects" (page="projects") so both
+// share the header, menu, styles and footer.
+function App({ page = "home" }) {
+  const isHome = page === "home";
   const [visibleSections, setVisibleSections] = useState(new Set());
   const [activeExp, setActiveExp] = useState(null);
   const [scrollY, setScrollY] = useState(0);
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSlide, setActiveSlide] = useState(0);
   const navigate = useNavigate();
+  const location = useLocation();
+  // Section to jump to when arriving from /projects via a nav link.
+  const [scrollTarget] = useState(() => location.state?.scrollTo || null);
+  // The intro animation only plays on a fresh landing at the top of the home page.
+  const skipIntro = !isHome || Boolean(scrollTarget);
 
   useEffect(() => {
     history.scrollRestoration = "manual";
     window.scrollTo(0, 0);
-  }, []);
+    if (scrollTarget) {
+      requestAnimationFrame(() =>
+        document.getElementById(scrollTarget)?.scrollIntoView({ behavior: "smooth" })
+      );
+    }
+  }, [scrollTarget]);
+
+  const goTo = (item) => {
+    setMenuOpen(false);
+    if (item === "Projects") {
+      if (isHome) navigate("/projects");
+      else window.scrollTo({ top: 0, behavior: "smooth" });
+      return;
+    }
+    const target = item === "Home" ? null : item.toLowerCase();
+    if (!isHome) {
+      navigate("/", { state: { scrollTo: target } });
+      return;
+    }
+    if (target) document.getElementById(target)?.scrollIntoView({ behavior: "smooth" });
+    else window.scrollTo({ top: 0, behavior: "smooth" });
+    window.history.replaceState(null, "", "/");
+  };
+  // Card rows shared by the Tools section and the Projects page.
+  const renderRows = (items, sectionId) =>
+    items.map((p, i) => (
+      <div
+        key={p.id}
+        className={`project-row ${p.link ? "clickable" : ""} fade-in s${Math.min(i + 1, 4)} ${v(sectionId) ? "show" : ""}`}
+        onClick={() => {
+          if (!p.link) return;
+          // Full page load: the proxied path is not a react-router route.
+          if (p.external) window.location.href = p.link;
+          else navigate(p.link);
+        }}
+      >
+        <div className="project-row-num">{String(i + 1).padStart(2, "0")}</div>
+        <div className="project-row-title">{p.title}</div>
+        <div className="project-row-desc">{p.description}</div>
+        <div className="project-row-stack">{p.stack}</div>
+      </div>
+    ));
+  const navHref = (item) => (item === "Projects" ? "/projects" : "/");
+  const isActive = (item) => item === "Projects" && !isHome;
 
   useEffect(() => {
     const h = () => setScrollY(window.scrollY);
@@ -223,10 +279,14 @@ function App() {
           padding: 6px 12px;
           transition: color 0.2s ease, background 0.2s ease;
         }
-        .nav-link:hover {
+        .nav-link:hover,
+        .nav-link.active {
           color: #fff;
           background: #000;
         }
+        /* Pages other than a fresh home landing skip the intro reveal */
+        .header.no-intro,
+        .page-content.no-intro { opacity: 1; transform: none; animation: none; }
 
         /* === HERO === */
         /* Same structure: full-width black block, centered name, image behind */
@@ -432,6 +492,15 @@ function App() {
         .projects-inner {
           max-width: 1100px;
           margin: 0 auto;
+        }
+        /* Standalone /projects page: fill the viewport so the footer sits low */
+        .projects-page { min-height: calc(100vh - 140px); }
+        .projects-empty {
+          font-family: 'IBM Plex Mono', monospace;
+          font-size: 13px;
+          letter-spacing: 0.06em;
+          color: #888;
+          text-align: center;
         }
 
         /* OLD PROJECT CARD DESIGN - kept for potential reuse
@@ -960,14 +1029,15 @@ function App() {
       `}</style>
 
       {/* NAV */}
-      <header className="header">
+      <header className={`header ${skipIntro ? "no-intro" : ""}`}>
         <nav className="nav">
-          {["Home", "Experience", "Tools", "About", "Contact"].map((item) => (
+          {NAV_ITEMS.map((item) => (
             <a
               key={item}
-              href="/"
-              className="nav-link"
-              onClick={(e) => { e.preventDefault(); if (item === "Home") { window.scrollTo({ top: 0, behavior: "smooth" }); } else { document.getElementById(item.toLowerCase())?.scrollIntoView({ behavior: "smooth" }); } window.history.replaceState(null, "", "/"); }}
+              href={navHref(item)}
+              className={`nav-link ${isActive(item) ? "active" : ""}`}
+              aria-current={isActive(item) ? "page" : undefined}
+              onClick={(e) => { e.preventDefault(); goTo(item); }}
             >
               {item}
             </a>
@@ -990,18 +1060,21 @@ function App() {
           <span />
           <span />
         </button>
-        {["Home", "Experience", "Tools", "About", "Contact"].map((item) => (
+        {NAV_ITEMS.map((item) => (
           <a
             key={item}
-            href="/"
+            href={navHref(item)}
             className="menu-overlay-link"
-            onClick={(e) => { e.preventDefault(); setMenuOpen(false); if (item === "Home") { window.scrollTo({ top: 0, behavior: "smooth" }); } else { document.getElementById(item.toLowerCase())?.scrollIntoView({ behavior: "smooth" }); } window.history.replaceState(null, "", "/"); }}
+            aria-current={isActive(item) ? "page" : undefined}
+            onClick={(e) => { e.preventDefault(); goTo(item); }}
           >
             {item}
           </a>
         ))}
       </div>
 
+      {isHome ? (
+      <>
       {/* HERO — same full-width black block with centered name */}
       <section id="home" className="intro-section">
         <div className="intro-wipe" />
@@ -1030,7 +1103,7 @@ function App() {
         <div className="intro-line" />
       </section>
 
-      <div className="page-content">
+      <div className={`page-content ${skipIntro ? "no-intro" : ""}`}>
       {/* EXPERIENCE */}
       <section
         id="experience"
@@ -1114,25 +1187,7 @@ function App() {
           <h2 className={`section-heading fade-in ${v("tools") ? "show" : ""}`}>
             Tools
           </h2>
-          <div className="project-rows">
-            {projects.map((p, i) => (
-              <div
-                key={p.id}
-                className={`project-row ${p.link ? "clickable" : ""} fade-in s${i + 1} ${v("tools") ? "show" : ""}`}
-                onClick={() => {
-                  if (!p.link) return;
-                  // Full page load: the proxied path is not a react-router route.
-                  if (p.external) window.location.href = p.link;
-                  else navigate(p.link);
-                }}
-              >
-                <div className="project-row-num">0{p.id}</div>
-                <div className="project-row-title">{p.title}</div>
-                <div className="project-row-desc">{p.description}</div>
-                <div className="project-row-stack">{p.stack}</div>
-              </div>
-            ))}
-          </div>
+          <div className="project-rows">{renderRows(projects, "tools")}</div>
         </div>
       </section>
 
@@ -1286,7 +1341,30 @@ function App() {
         <div className="footer-text">© 2026 Gursewak Singh</div>
       </footer>
       </div>
+      </>
+      ) : (
+      <div className="page-content no-intro">
+        {/* PROJECTS PAGE — same card rows as Tools */}
+        <section id="projects" className="projects-section projects-page" data-section>
+          <div className="projects-inner">
+            <h1 className={`section-heading fade-in ${v("projects") ? "show" : ""}`}>
+              Projects
+            </h1>
+            {personalProjects.length > 0 ? (
+              <div className="project-rows">{renderRows(personalProjects, "projects")}</div>
+            ) : (
+              <p className={`projects-empty fade-in s1 ${v("projects") ? "show" : ""}`}>
+                Projects coming soon.
+              </p>
+            )}
+          </div>
+        </section>
 
+        <footer className="footer">
+          <div className="footer-text">© 2026 Gursewak Singh</div>
+        </footer>
+      </div>
+      )}
     </>
   );
 }
