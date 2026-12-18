@@ -168,7 +168,7 @@ function Dim({ x1, x2, y, label }) {
 /* Callout: leader from a point to a label. */
 function Callout({ x, y, tx, ty, children, a = "start" }) {
   return (
-    <g>
+    <g className="dw-anno">
       <path className="dw-f" d={`M${f(x)} ${f(y)}L${f(tx)} ${f(ty)}`} />
       <circle cx={f(x)} cy={f(y)} r={1.8} className="dw-dot" />
       <T x={tx + (a === "start" ? 5 : -5)} y={ty + 3} a={a} s={9}>{children}</T>
@@ -389,7 +389,7 @@ function floodplain({ r, P, variant }) {
       <path d={smooth(existing)} className="dw-l2" strokeDasharray="4 4" />
       <path d={g} className="dw-bold dw-d" pathLength={1} />
       {lines.map((l) => (
-        <g key={l.t}>
+        <g key={l.t} className="dw-anno">
           <path d={`M${coastal ? 764 : 724} ${l.y - 8}l6 6l6 -6z`} className={l.w ? "dw-w" : "dw-l2"} />
           <T x={coastal ? 758 : 718} y={l.y - 4} a="end" s={9}>{l.t}</T>
         </g>
@@ -558,7 +558,7 @@ function cutfill({ r, P }) {
       <T x={cut.x} y={propAt(cut.x) - cut.d / 2 + 4} a="middle" s={11} c="dw-strong">CUT</T>
       <T x={fill.x} y={propAt(fill.x) + fill.d / 2 + 4} a="middle" s={11} c="dw-strong">FILL</T>
       <T x={280} y={(y1 + y2) / 2 - 10} s={8}>2:1 SLOPE</T>
-      <g>
+      <g className="dw-legend">
         <rect x={28} y={28} width={196} height={74} className="dw-f dw-solid" />
         <T x={40} y={46} s={9} c="dw-strong">EARTHWORK SUMMARY</T>
         <T x={40} y={63} s={9}>{`CUT   ${vCut.toLocaleString("en-US")} CY`}</T>
@@ -706,7 +706,7 @@ function utility({ r, P }) {
       <T x={vx - 18} y={120} s={8} rot={-90}>12&quot; W</T>
       <T x={240} y={hy + 76} s={8} c="dw-strong">MAIN STREET</T>
       <T x={vx + 64} y={430} s={8} c="dw-strong" rot={-90}>CIVIC AVENUE</T>
-      <g>
+      <g className="dw-legend">
         <rect x={28} y={28} width={150} height={100} className="dw-f dw-solid" />
         {[
           ["dw-w", undefined, "WATER MAIN"],
@@ -978,7 +978,7 @@ function TitleBlock({ code, label }) {
 
 /**
  * A single drawing sheet.
- * mode: "card" (annotations reveal on hover) | "full" (all annotations shown)
+ * mode: "card" (linework only, for previews) | "full" (complete sheet with annotations)
  */
 export function Plate({ kind, seed = 1, variant, code = "C-100", label = "", mode = "full", className = "" }) {
   const u = useId().replace(/[^a-zA-Z0-9]/g, "");
@@ -988,10 +988,11 @@ export function Plate({ kind, seed = 1, variant, code = "C-100", label = "", mod
     [kind, seed, variant, u]
   );
   const ref = useRef(null);
-  const [drawn, setDrawn] = useState(false);
+  const card = mode === "card";
+  const [drawn, setDrawn] = useState(card);
   useEffect(() => {
     const el = ref.current;
-    if (!el) return undefined;
+    if (!el || card) return undefined;
     const io = new IntersectionObserver(
       ([e]) => {
         if (e.isIntersecting) {
@@ -1003,7 +1004,7 @@ export function Plate({ kind, seed = 1, variant, code = "C-100", label = "", mod
     );
     io.observe(el);
     return () => io.disconnect();
-  }, []);
+  }, [card]);
 
   return (
     <svg
@@ -1035,10 +1036,14 @@ export function Plate({ kind, seed = 1, variant, code = "C-100", label = "", mod
       <rect width={W} height={H} className="dw-bg" />
       <rect width={W} height={H} fill={P("grid")} />
       {body}
-      <rect x={12} y={12} width={776} height={476} className="dw-f" fill="none" />
-      {PLANS.has(kind) && <NorthArrow />}
-      {PLANS.has(kind) && <ScaleBar />}
-      <TitleBlock code={code} label={label} />
+      {!card && (
+        <>
+          <rect x={12} y={12} width={776} height={476} className="dw-f" fill="none" />
+          {PLANS.has(kind) && <NorthArrow />}
+          {PLANS.has(kind) && <ScaleBar />}
+          <TitleBlock code={code} label={label} />
+        </>
+      )}
     </svg>
   );
 }
