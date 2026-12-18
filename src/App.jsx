@@ -1,11 +1,10 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, lazy, Suspense } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import profileImg from "./assets/profile.png";
+// Loaded on demand so the home page bundle stays small.
+const ProjectsGallery = lazy(() => import("./pages/projects/ProjectsGallery.jsx"));
 
 const NAV_ITEMS = ["Home", "Experience", "Projects", "Tools", "About", "Contact"];
-
-// Personal projects listed on /projects. Same shape as the tools below.
-const personalProjects = [];
 
 // Rendered at "/" (page="home") and "/projects" (page="projects") so both
 // share the header, menu, styles and footer.
@@ -36,7 +35,7 @@ function App({ page = "home" }) {
   const goTo = (item) => {
     setMenuOpen(false);
     if (item === "Projects") {
-      if (isHome) navigate("/projects");
+      if (location.pathname !== "/projects") navigate("/projects");
       else window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }
@@ -279,6 +278,9 @@ function App({ page = "home" }) {
           padding: 6px 12px;
           transition: color 0.2s ease, background 0.2s ease;
         }
+        @media (max-width: 1024px) {
+          .nav { gap: 12px; }
+        }
         .nav-link:hover,
         .nav-link.active {
           color: #fff;
@@ -492,15 +494,6 @@ function App({ page = "home" }) {
         .projects-inner {
           max-width: 1100px;
           margin: 0 auto;
-        }
-        /* Standalone /projects page: fill the viewport so the footer sits low */
-        .projects-page { min-height: calc(100vh - 140px); }
-        .projects-empty {
-          font-family: 'IBM Plex Mono', monospace;
-          font-size: 13px;
-          letter-spacing: 0.06em;
-          color: #888;
-          text-align: center;
         }
 
         /* OLD PROJECT CARD DESIGN - kept for potential reuse
@@ -1344,21 +1337,10 @@ function App({ page = "home" }) {
       </>
       ) : (
       <div className="page-content no-intro">
-        {/* PROJECTS PAGE — same card rows as Tools */}
-        <section id="projects" className="projects-section projects-page" data-section>
-          <div className="projects-inner">
-            <h1 className={`section-heading fade-in ${v("projects") ? "show" : ""}`}>
-              Projects
-            </h1>
-            {personalProjects.length > 0 ? (
-              <div className="project-rows">{renderRows(personalProjects, "projects")}</div>
-            ) : (
-              <p className={`projects-empty fade-in s1 ${v("projects") ? "show" : ""}`}>
-                Projects coming soon.
-              </p>
-            )}
-          </div>
-        </section>
+        {/* PROJECTS PAGE — gallery and detail view live in src/pages/projects */}
+        <Suspense fallback={<div style={{ minHeight: "100vh", background: "#000" }} />}>
+          <ProjectsGallery />
+        </Suspense>
 
         <footer className="footer">
           <div className="footer-text">© 2026 Gursewak Singh</div>
