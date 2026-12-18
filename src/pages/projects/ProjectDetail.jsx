@@ -2,70 +2,38 @@ import { useEffect, useRef, useState } from "react";
 import { Plate } from "./drawings";
 import ArrowIcon from "./ArrowIcon";
 
-const SECTIONS = [
-  ["overview", "Overview"],
-  ["challenges", "Challenges"],
-  ["approach", "Approach"],
-  ["drawings", "Drawings"],
-  ["deliverables", "Deliverables"],
-  ["sustainability", "Sustainability"],
-  ["outcomes", "Outcomes"],
-];
-
 const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const SectionHead = ({ children }) => <h3 className="pd-sec-head">{children}</h3>;
-
-function Drawings({ figures, slug }) {
-  const [tab, setTab] = useState(0);
-  const tabs = useRef([]);
-  const fig = figures[tab];
-  const onKey = (e) => {
-    const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
-    if (!d) return;
-    e.preventDefault();
-    e.stopPropagation();
-    const next = (tab + d + figures.length) % figures.length;
-    setTab(next);
-    tabs.current[next]?.focus();
-  };
+/* A drawing set into the narrative, with a one-line caption. */
+function Figure({ fig }) {
   return (
-    <div className="pd-drawings">
-      <div className="pd-tabs" role="tablist" aria-label="Project drawings" onKeyDown={onKey}>
-        {figures.map((f, i) => (
-          <button
-            key={f.code + i}
-            ref={(el) => (tabs.current[i] = el)}
-            role="tab"
-            id={`pd-tab-${slug}-${i}`}
-            aria-selected={tab === i}
-            aria-controls={`pd-panel-${slug}`}
-            tabIndex={tab === i ? 0 : -1}
-            className={`pd-tab ${tab === i ? "is-active" : ""}`}
-            onClick={() => setTab(i)}
-          >
-            {f.title}
-          </button>
-        ))}
+    <figure className="pd-fig">
+      <div className="pd-fig-plate">
+        <Plate kind={fig.kind} seed={fig.seed} variant={fig.variant} code={fig.code} label={fig.title} mode="full" />
       </div>
-      <figure className="pd-figure" role="tabpanel" id={`pd-panel-${slug}`} aria-labelledby={`pd-tab-${slug}-${tab}`}>
-        <div className="pd-figure-plate" key={tab}>
-          <Plate kind={fig.kind} seed={fig.seed} variant={fig.variant} code={fig.code} label={fig.title} mode="full" />
-        </div>
-        <figcaption>{fig.caption}</figcaption>
-      </figure>
-    </div>
+      <figcaption>
+        <span>{fig.title}</span> {fig.caption}
+      </figcaption>
+    </figure>
   );
 }
 
+/* Small label on the left, prose on the right: one alignment for every block. */
+const Block = ({ label, children }) => (
+  <section className="pd-block">
+    <h3 className="pd-label">{label}</h3>
+    <div className="pd-prose">{children}</div>
+  </section>
+);
+
 export default function ProjectDetail({ project: p, list, onClose, onNavigate }) {
   const overlay = useRef(null);
-  const closeBtn = useRef(null);
+  const backBtn = useRef(null);
   const [closing, setClosing] = useState(false);
-  const [current, setCurrent] = useState("overview");
   const idx = list.indexOf(p);
   const prev = list[(idx - 1 + list.length) % list.length];
   const next = list[(idx + 1) % list.length];
+  const [lead, gallery] = [p.figures[0], p.figures.slice(1)];
 
   // Lock page scroll and move focus into the dialog.
   useEffect(() => {
@@ -87,17 +55,6 @@ export default function ProjectDetail({ project: p, list, onClose, onNavigate })
     };
   }, [p]);
 
-  // Highlight the section in view.
-  useEffect(() => {
-    const root = overlay.current;
-    const io = new IntersectionObserver(
-      (entries) => entries.forEach((e) => e.isIntersecting && setCurrent(e.target.dataset.sec)),
-      { root, rootMargin: "-35% 0px -60% 0px" }
-    );
-    root.querySelectorAll("[data-sec]").forEach((el) => io.observe(el));
-    return () => io.disconnect();
-  }, [p]);
-
   const close = () => {
     if (reduceMotion()) return onClose();
     setClosing(true);
@@ -110,15 +67,15 @@ export default function ProjectDetail({ project: p, list, onClose, onNavigate })
     if (e.key === "Escape") {
       e.preventDefault();
       close();
-    } else if ((e.key === "ArrowRight" || e.key === "ArrowLeft") && !e.target.closest("[role=tablist]")) {
+    } else if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
       onNavigate(e.key === "ArrowRight" ? next : prev);
     } else if (e.key === "Tab") {
       if (!overlay.current.contains(document.activeElement)) {
         e.preventDefault();
-        closeBtn.current?.focus();
+        backBtn.current?.focus();
         return;
       }
-      const els = [...overlay.current.querySelectorAll("a[href], button:not([disabled]), [tabindex='0']")].filter(
+      const els = [...overlay.current.querySelectorAll("a[href], button:not([disabled])")].filter(
         (el) => el.offsetParent !== null
       );
       const first = els[0];
@@ -135,18 +92,11 @@ export default function ProjectDetail({ project: p, list, onClose, onNavigate })
   useEffect(() => {
     keyHandler.current = onKey;
   });
-
   useEffect(() => {
     const h = (e) => keyHandler.current(e);
     document.addEventListener("keydown", h);
     return () => document.removeEventListener("keydown", h);
   }, []);
-
-  const jump = (id) => {
-    const el = overlay.current.querySelector(`[data-sec="${id}"]`);
-    const bar = overlay.current.querySelector(".pd-bar").offsetHeight;
-    overlay.current.scrollTo({ top: el.offsetTop - bar - 24, behavior: reduceMotion() ? "auto" : "smooth" });
-  };
 
   return (
     <div
@@ -158,7 +108,7 @@ export default function ProjectDetail({ project: p, list, onClose, onNavigate })
       tabIndex={-1}
     >
       <div className="pd-bar">
-        <button type="button" ref={closeBtn} className="pd-back" onClick={close}>
+        <button type="button" ref={backBtn} className="pd-back" onClick={close}>
           <ArrowIcon dir="left" />
           <span>All projects</span>
         </button>
@@ -173,140 +123,91 @@ export default function ProjectDetail({ project: p, list, onClose, onNavigate })
       </div>
 
       <article className="pd-content" key={p.slug}>
-        <header className="pd-hero">
-          <div className="pd-hero-plate">
-            <Plate {...p.hero} code={p.figures[0]?.code} label={p.title} mode="card" />
-          </div>
-          <div className="pd-hero-text">
-            <h2 id="pd-title" className="pd-title">{p.title}</h2>
-            <p className="pd-tagline">{p.tagline}</p>
-          </div>
+        {/* Introduction */}
+        <header className="pd-intro">
+          <h2 id="pd-title" className="pd-title">{p.title}</h2>
+          <p className="pd-tagline">{p.tagline}</p>
+          <p className="pd-meta">{[p.location, p.discipline, p.area, p.year].join("  ·  ")}</p>
         </header>
-
-        <dl className="pd-facts">
-          {[
-            ["Discipline", p.discipline],
-            ["Location", p.location],
-            ["Scale", p.area],
-            ["Year", p.year],
-            ["Status", "Sample concept study"],
-          ].map(([k, v]) => (
-            <div key={k}>
-              <dt>{k}</dt>
-              <dd>{v}</dd>
-            </div>
-          ))}
-        </dl>
-
-        <div className="pd-body">
-          <nav className="pd-toc" aria-label="Project sections">
-            {SECTIONS.map(([id, label]) => (
-              <button key={id} type="button" className={`pd-toc-link ${current === id ? "is-active" : ""}`} onClick={() => jump(id)} aria-current={current === id ? "true" : undefined}>
-                {label}
-              </button>
-            ))}
-          </nav>
-
-          <div className="pd-main">
-            <section data-sec="overview" className="pd-sec">
-              <SectionHead>Overview</SectionHead>
-              <p className="pd-lead">{p.overview[0]}</p>
-              {p.overview.slice(1).map((t) => (
-                <p key={t} className="pd-text">{t}</p>
-              ))}
-            </section>
-
-            <section data-sec="challenges" className="pd-sec">
-              <SectionHead>Engineering challenges</SectionHead>
-              <ol className="pd-challenges">
-                {p.challenges.map((c) => (
-                  <li key={c.title}>
-                    <h4>{c.title}</h4>
-                    <p>{c.text}</p>
-                  </li>
-                ))}
-              </ol>
-            </section>
-
-            <section data-sec="approach" className="pd-sec">
-              <SectionHead>Design approach</SectionHead>
-              <ol className="pd-steps">
-                {p.approach.map((s) => (
-                  <li key={s.title}>
-                    <h4>{s.title}</h4>
-                    <p>{s.text}</p>
-                  </li>
-                ))}
-              </ol>
-            </section>
-
-            <section data-sec="drawings" className="pd-sec pd-sec-wide">
-              <SectionHead>Technical drawings</SectionHead>
-              <Drawings figures={p.figures} slug={p.slug} />
-            </section>
-
-            <section data-sec="deliverables" className="pd-sec">
-              <SectionHead>Engineering deliverables</SectionHead>
-              <ul className="pd-deliv">
-                {p.deliverables.map(([code, name]) => (
-                  <li key={code + name}>
-                    <span className="pd-mono">{code}</span>
-                    {name}
-                  </li>
-                ))}
-              </ul>
-              <dl className="pd-meta">
-                <div>
-                  <dt>Services</dt>
-                  <dd>{p.services.join(", ")}</dd>
-                </div>
-                <div>
-                  <dt>Tools</dt>
-                  <dd>{p.tools.join(", ")}</dd>
-                </div>
-              </dl>
-            </section>
-
-            <section data-sec="sustainability" className="pd-sec">
-              <SectionHead>Sustainability</SectionHead>
-              <div className="pd-metrics">
-                {p.sustainability.metrics.map((m) => (
-                  <div key={m.label} className="pd-metric">
-                    <span className="pd-metric-v">{m.value}</span>
-                    <span className="pd-metric-l">{m.label}</span>
-                  </div>
-                ))}
-              </div>
-              <p className="pd-text">{p.sustainability.text}</p>
-            </section>
-
-            <section data-sec="outcomes" className="pd-sec">
-              <SectionHead>Project outcomes</SectionHead>
-              <ol className="pd-outcomes">
-                {p.outcomes.map((o) => (
-                  <li key={o}>{o}</li>
-                ))}
-              </ol>
-              <p className="pd-disclaimer">
-                Sample concept project, created to demonstrate presentation and approach. It does not represent completed
-                professional work; locations, quantities and results are illustrative.
-              </p>
-            </section>
-          </div>
+        <div className="pd-hero">
+          <Plate {...p.hero} label={p.title} mode="card" />
         </div>
 
-        <button type="button" className="pd-next" onClick={() => onNavigate(next)}>
-          <span className="pd-next-text">
-            <span className="pd-mono">Next project</span>
+        <div className="pd-wrap">
+          {/* Overview */}
+          <Block label="Overview">
+            <p className="pd-lead">{p.overview[0]}</p>
+            {p.overview.slice(1).map((t) => (
+              <p key={t}>{t}</p>
+            ))}
+          </Block>
+
+          {lead && <Figure fig={lead} />}
+
+          {/* Engineering approach */}
+          <Block label="Challenge">
+            <ul className="pd-list">
+              {p.challenges.map((c) => (
+                <li key={c.title}>
+                  <strong>{c.title}.</strong> {c.text}
+                </li>
+              ))}
+            </ul>
+          </Block>
+
+          <Block label="Approach">
+            <ul className="pd-list">
+              {p.approach.map((s) => (
+                <li key={s.title}>
+                  <strong>{s.title}.</strong> {s.text}
+                </li>
+              ))}
+            </ul>
+            <p>{p.sustainability.text}</p>
+          </Block>
+
+          <Block label="Scope">
+            <dl className="pd-scope">
+              <div>
+                <dt>Role</dt>
+                <dd>{p.services.join(", ")}</dd>
+              </div>
+              <div>
+                <dt>Tools</dt>
+                <dd>{p.tools.join(", ")}</dd>
+              </div>
+              <div>
+                <dt>Deliverables</dt>
+                <dd>{p.deliverables.map(([, name]) => name).join(", ")}</dd>
+              </div>
+            </dl>
+          </Block>
+
+          <Block label="Outcome">
+            <ul className="pd-list pd-list-plain">
+              {p.outcomes.map((o) => (
+                <li key={o}>{o}</li>
+              ))}
+            </ul>
+          </Block>
+
+          {/* Gallery */}
+          {gallery.map((fig) => (
+            <Figure key={fig.code + fig.title} fig={fig} />
+          ))}
+
+          <p className="pd-disclaimer">
+            Sample concept study, created to illustrate approach and presentation. It is not completed professional work;
+            locations, quantities and results are illustrative.
+          </p>
+
+          <button type="button" className="pd-next" onClick={() => onNavigate(next)}>
+            <span className="pd-next-label">Next project</span>
             <span className="pd-next-title">
-              {next.title} <ArrowIcon size={28} />
+              {next.title} <ArrowIcon size={22} />
             </span>
-            <span className="pd-next-disc">{next.discipline}</span>
-          </span>
-          <span className="pd-next-plate" aria-hidden="true">
-            <Plate {...next.hero} code={next.figures[0]?.code} label={next.title} mode="card" />
-          </span>
-        </button>
+          </button>
+        </div>
       </article>
     </div>
   );
