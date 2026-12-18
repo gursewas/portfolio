@@ -9,7 +9,9 @@ createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<App />} />
+        {/* Distinct keys so switching pages remounts App and re-runs its effects */}
+        <Route path="/" element={<App key="home" />} />
+        <Route path="/projects" element={<App key="projects" page="projects" />} />
         <Route path="/agent" element={<AgentChat />} />
       </Routes>
     </BrowserRouter>
