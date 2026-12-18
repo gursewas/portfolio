@@ -962,7 +962,7 @@ function App() {
       {/* NAV */}
       <header className="header">
         <nav className="nav">
-          {["Home", "Experience", "Projects", "About", "Contact"].map((item) => (
+          {["Home", "Experience", "Tools", "About", "Contact"].map((item) => (
             <a
               key={item}
               href="/"
@@ -990,7 +990,7 @@ function App() {
           <span />
           <span />
         </button>
-        {["Home", "Experience", "Projects", "About", "Contact"].map((item) => (
+        {["Home", "Experience", "Tools", "About", "Contact"].map((item) => (
           <a
             key={item}
             href="/"
@@ -1106,19 +1106,19 @@ function App() {
 
       {/* PROJECTS — horizontal row layout */}
       <section
-        id="projects"
+        id="tools"
         className="projects-section"
         data-section
       >
         <div className="projects-inner">
-          <h2 className={`section-heading fade-in ${v("projects") ? "show" : ""}`}>
-            Projects
+          <h2 className={`section-heading fade-in ${v("tools") ? "show" : ""}`}>
+            Tools
           </h2>
           <div className="project-rows">
             {projects.map((p, i) => (
               <div
                 key={p.id}
-                className={`project-row ${p.link ? "clickable" : ""} fade-in s${i + 1} ${v("projects") ? "show" : ""}`}
+                className={`project-row ${p.link ? "clickable" : ""} fade-in s${i + 1} ${v("tools") ? "show" : ""}`}
                 onClick={() => {
                   if (!p.link) return;
                   // Full page load: the proxied path is not a react-router route.
