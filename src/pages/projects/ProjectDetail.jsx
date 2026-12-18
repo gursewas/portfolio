@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import { CATEGORIES, PROJECTS, pad2 } from "./projectsData";
 import { Plate } from "./drawings";
 import ArrowIcon from "./ArrowIcon";
 
@@ -15,15 +14,7 @@ const SECTIONS = [
 
 const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-function SectionHead({ n, children }) {
-  return (
-    <header className="pd-sec-head">
-      <span className="pd-sec-num">{pad2(n)}</span>
-      <h3>{children}</h3>
-      <span className="pd-sec-line" />
-    </header>
-  );
-}
+const SectionHead = ({ children }) => <h3 className="pd-sec-head">{children}</h3>;
 
 function Drawings({ figures, slug }) {
   const [tab, setTab] = useState(0);
@@ -53,7 +44,6 @@ function Drawings({ figures, slug }) {
             className={`pd-tab ${tab === i ? "is-active" : ""}`}
             onClick={() => setTab(i)}
           >
-            <span className="pd-tab-code">{f.code}</span>
             {f.title}
           </button>
         ))}
@@ -62,12 +52,7 @@ function Drawings({ figures, slug }) {
         <div className="pd-figure-plate" key={tab}>
           <Plate kind={fig.kind} seed={fig.seed} variant={fig.variant} code={fig.code} label={fig.title} mode="full" />
         </div>
-        <figcaption>
-          <span>
-            <b>Fig. {pad2(tab + 1)}</b> {fig.caption}
-          </span>
-          <span className="pd-figure-meta">Sheet {fig.code} · Schematic · Not for construction</span>
-        </figcaption>
+        <figcaption>{fig.caption}</figcaption>
       </figure>
     </div>
   );
@@ -81,7 +66,6 @@ export default function ProjectDetail({ project: p, list, onClose, onNavigate })
   const idx = list.indexOf(p);
   const prev = list[(idx - 1 + list.length) % list.length];
   const next = list[(idx + 1) % list.length];
-  const cat = CATEGORIES.find((c) => c.id === p.category)?.label;
 
   // Lock page scroll and move focus into the dialog.
   useEffect(() => {
@@ -174,24 +158,16 @@ export default function ProjectDetail({ project: p, list, onClose, onNavigate })
       tabIndex={-1}
     >
       <div className="pd-bar">
-        <button type="button" className="pd-back" onClick={close}>
+        <button type="button" ref={closeBtn} className="pd-back" onClick={close}>
           <ArrowIcon dir="left" />
           <span>All projects</span>
         </button>
-        <span className="pd-count" aria-label={`Project ${idx + 1} of ${list.length}`}>
-          {pad2(idx + 1)} <i>/</i> {pad2(list.length)}
-        </span>
         <div className="pd-bar-actions">
           <button type="button" className="pd-icon" onClick={() => onNavigate(prev)} aria-label={`Previous project: ${prev.title}`}>
             <ArrowIcon dir="left" />
           </button>
           <button type="button" className="pd-icon" onClick={() => onNavigate(next)} aria-label={`Next project: ${next.title}`}>
             <ArrowIcon />
-          </button>
-          <button type="button" ref={closeBtn} className="pd-icon" onClick={close} aria-label="Close project">
-            <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
-              <path d="M2 2l10 10M12 2L2 12" stroke="currentColor" strokeWidth="1.4" />
-            </svg>
           </button>
         </div>
       </div>
@@ -202,10 +178,6 @@ export default function ProjectDetail({ project: p, list, onClose, onNavigate })
             <Plate {...p.hero} code={p.figures[0]?.code} label={p.title} mode="card" />
           </div>
           <div className="pd-hero-text">
-            <div className="pd-chips">
-              <span className="pd-chip">{cat}</span>
-              <span className="pd-chip is-outline">Concept study · Sample project</span>
-            </div>
             <h2 id="pd-title" className="pd-title">{p.title}</h2>
             <p className="pd-tagline">{p.tagline}</p>
           </div>
@@ -217,8 +189,7 @@ export default function ProjectDetail({ project: p, list, onClose, onNavigate })
             ["Location", p.location],
             ["Scale", p.area],
             ["Year", p.year],
-            ["Services", p.services.join(", ")],
-            ["Tools", p.tools.join(" · ")],
+            ["Status", "Sample concept study"],
           ].map(([k, v]) => (
             <div key={k}>
               <dt>{k}</dt>
@@ -229,9 +200,8 @@ export default function ProjectDetail({ project: p, list, onClose, onNavigate })
 
         <div className="pd-body">
           <nav className="pd-toc" aria-label="Project sections">
-            {SECTIONS.map(([id, label], i) => (
+            {SECTIONS.map(([id, label]) => (
               <button key={id} type="button" className={`pd-toc-link ${current === id ? "is-active" : ""}`} onClick={() => jump(id)} aria-current={current === id ? "true" : undefined}>
-                <span>{pad2(i + 1)}</span>
                 {label}
               </button>
             ))}
@@ -239,7 +209,7 @@ export default function ProjectDetail({ project: p, list, onClose, onNavigate })
 
           <div className="pd-main">
             <section data-sec="overview" className="pd-sec">
-              <SectionHead n={1}>Overview</SectionHead>
+              <SectionHead>Overview</SectionHead>
               <p className="pd-lead">{p.overview[0]}</p>
               {p.overview.slice(1).map((t) => (
                 <p key={t} className="pd-text">{t}</p>
@@ -247,11 +217,10 @@ export default function ProjectDetail({ project: p, list, onClose, onNavigate })
             </section>
 
             <section data-sec="challenges" className="pd-sec">
-              <SectionHead n={2}>Engineering challenges</SectionHead>
+              <SectionHead>Engineering challenges</SectionHead>
               <ol className="pd-challenges">
-                {p.challenges.map((c, i) => (
+                {p.challenges.map((c) => (
                   <li key={c.title}>
-                    <span className="pd-mono">{pad2(i + 1)}</span>
                     <h4>{c.title}</h4>
                     <p>{c.text}</p>
                   </li>
@@ -260,12 +229,10 @@ export default function ProjectDetail({ project: p, list, onClose, onNavigate })
             </section>
 
             <section data-sec="approach" className="pd-sec">
-              <SectionHead n={3}>Design approach</SectionHead>
+              <SectionHead>Design approach</SectionHead>
               <ol className="pd-steps">
-                {p.approach.map((s, i) => (
+                {p.approach.map((s) => (
                   <li key={s.title}>
-                    <span className="pd-step-node" aria-hidden="true" />
-                    <span className="pd-mono">Step {pad2(i + 1)}</span>
                     <h4>{s.title}</h4>
                     <p>{s.text}</p>
                   </li>
@@ -274,12 +241,12 @@ export default function ProjectDetail({ project: p, list, onClose, onNavigate })
             </section>
 
             <section data-sec="drawings" className="pd-sec pd-sec-wide">
-              <SectionHead n={4}>Technical drawings</SectionHead>
+              <SectionHead>Technical drawings</SectionHead>
               <Drawings figures={p.figures} slug={p.slug} />
             </section>
 
             <section data-sec="deliverables" className="pd-sec">
-              <SectionHead n={5}>Engineering deliverables</SectionHead>
+              <SectionHead>Engineering deliverables</SectionHead>
               <ul className="pd-deliv">
                 {p.deliverables.map(([code, name]) => (
                   <li key={code + name}>
@@ -288,10 +255,20 @@ export default function ProjectDetail({ project: p, list, onClose, onNavigate })
                   </li>
                 ))}
               </ul>
+              <dl className="pd-meta">
+                <div>
+                  <dt>Services</dt>
+                  <dd>{p.services.join(", ")}</dd>
+                </div>
+                <div>
+                  <dt>Tools</dt>
+                  <dd>{p.tools.join(", ")}</dd>
+                </div>
+              </dl>
             </section>
 
             <section data-sec="sustainability" className="pd-sec">
-              <SectionHead n={6}>Sustainability</SectionHead>
+              <SectionHead>Sustainability</SectionHead>
               <div className="pd-metrics">
                 {p.sustainability.metrics.map((m) => (
                   <div key={m.label} className="pd-metric">
@@ -301,21 +278,13 @@ export default function ProjectDetail({ project: p, list, onClose, onNavigate })
                 ))}
               </div>
               <p className="pd-text">{p.sustainability.text}</p>
-              <ul className="pd-tags" aria-label="Sustainability themes">
-                {p.sustainability.tags.map((t) => (
-                  <li key={t}>{t}</li>
-                ))}
-              </ul>
             </section>
 
             <section data-sec="outcomes" className="pd-sec">
-              <SectionHead n={7}>Project outcomes</SectionHead>
+              <SectionHead>Project outcomes</SectionHead>
               <ol className="pd-outcomes">
-                {p.outcomes.map((o, i) => (
-                  <li key={o}>
-                    <span className="pd-out-n">{pad2(i + 1)}</span>
-                    <p>{o}</p>
-                  </li>
+                {p.outcomes.map((o) => (
+                  <li key={o}>{o}</li>
                 ))}
               </ol>
               <p className="pd-disclaimer">
@@ -328,7 +297,7 @@ export default function ProjectDetail({ project: p, list, onClose, onNavigate })
 
         <button type="button" className="pd-next" onClick={() => onNavigate(next)}>
           <span className="pd-next-text">
-            <span className="pd-mono">Next project · {pad2(PROJECTS.indexOf(next) + 1)}</span>
+            <span className="pd-mono">Next project</span>
             <span className="pd-next-title">
               {next.title} <ArrowIcon size={28} />
             </span>
