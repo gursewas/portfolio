@@ -79,10 +79,6 @@ export default function ProjectsGallery() {
       <div className="pg-inner">
         <header className="pg-head">
           <h1 className="pg-title">Portfolio</h1>
-          <p className="pg-lead">
-            A selection of civil engineering projects from my professional experience with the City of Roseville
-            and JMA, encompassing roadway design, hydrologic analysis, civil infrastructure, and site development.
-          </p>
         </header>
 
         <div className="pg-grid">
