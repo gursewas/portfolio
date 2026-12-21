@@ -80,9 +80,8 @@ export default function ProjectsGallery() {
         <header className="pg-head">
           <h1 className="pg-title">Portfolio</h1>
           <p className="pg-lead">
-            Public works projects from my time as a civil engineer with the City of Roseville, covering
-            transportation, stormwater, water resources and site civil work. My roles ranged from design and
-            consultant coordination to project and construction management.
+            A selection of civil engineering projects from my professional experience with the City of Roseville
+            and JMA, encompassing roadway design, hydrologic analysis, civil infrastructure, and site development.
           </p>
         </header>
 

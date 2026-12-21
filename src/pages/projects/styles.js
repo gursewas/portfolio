@@ -16,25 +16,32 @@ export const css = `
 .pg-inner {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 112px 32px 160px;
+  padding: 64px 32px 160px;
 }
 
-/* ===== HEADER ===== */
+/* ===== HEADER =====
+   Two columns on the card grid's own tracks: the title holds the left
+   column, the description sits in the right one, bottom-aligned. */
 .pg-head {
-  max-width: 600px;
-  margin-bottom: 80px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 40px;
+  align-items: end;
+  padding-bottom: 44px;
+  margin-bottom: 56px;
+  border-bottom: 1px solid rgba(255,255,255,0.14);
 }
 .pg-title {
-  font-size: clamp(32px, 4vw, 48px);
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
-  margin-bottom: 20px;
+  font-size: clamp(44px, 5.6vw, 76px);
+  font-weight: 300;
+  letter-spacing: -0.035em;
+  line-height: 0.95;
 }
 .pg-lead {
+  max-width: 34em;
   font-size: 17px;
-  line-height: 1.7;
-  color: rgba(255,255,255,0.6);
+  line-height: 1.6;
+  color: rgba(255,255,255,0.78);
 }
 
 /* ===== GRID ===== */
@@ -121,9 +128,13 @@ export const css = `
 .dw-card .dw-d, .dw-card .dw-fade { transition: none; }
 
 /* ===== RESPONSIVE ===== */
+@media (max-width: 1180px) {
+  .pg-head { grid-template-columns: minmax(0, 1fr); row-gap: 24px; }
+  .pg-lead { max-width: 32em; }
+}
 @media (max-width: 700px) {
-  .pg-inner { padding: 72px 20px 112px; }
-  .pg-head { margin-bottom: 48px; }
+  .pg-inner { padding: 48px 20px 112px; }
+  .pg-head { row-gap: 18px; padding-bottom: 32px; margin-bottom: 40px; }
   .pg-lead { font-size: 16px; }
   .pg-grid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
   .pg-card-body { padding-top: 16px; }
