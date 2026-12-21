@@ -3,7 +3,6 @@ import ArrowIcon from "./ArrowIcon";
 import { detailCss } from "./detailStyles";
 
 const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const NEW_TAB = <span className="pd-visually-hidden"> (opens in a new tab)</span>;
 
 /* A section of the main column: a quiet heading above editorial text. */
 const Section = ({ label, children, id }) => (
@@ -30,7 +29,7 @@ function projectFacts(p) {
   ].filter(([, v]) => v);
 }
 
-/* An authentic drawing, map or photo. Click to enlarge; the credit links to its source. */
+/* An authentic drawing, map or photo, with its image credit. Click to enlarge. */
 function Figure({ fig, onOpen }) {
   return (
     <figure className="pd-fig">
@@ -39,14 +38,7 @@ function Figure({ fig, onOpen }) {
       </button>
       <figcaption>
         {fig.caption}
-        <span className="pd-credit">
-          {" "}
-          Image:{" "}
-          <a href={fig.href} target="_blank" rel="noopener noreferrer">
-            {fig.credit}
-            {NEW_TAB}
-          </a>
-        </span>
+        <span className="pd-credit"> Image: {fig.credit}</span>
       </figcaption>
     </figure>
   );
@@ -206,21 +198,6 @@ export default function ProjectDetail({ project: p, list, onClose, onNavigate })
                 </div>
               ))}
             </dl>
-            {p.sources && (
-              <div className="pd-sources">
-                <h3>Project links</h3>
-                <ul>
-                  {p.sources.map((src) => (
-                    <li key={src.href}>
-                      <a href={src.href} target="_blank" rel="noopener noreferrer">
-                        {src.label}
-                        {NEW_TAB}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            )}
           </aside>
 
           <div className="pd-main">
