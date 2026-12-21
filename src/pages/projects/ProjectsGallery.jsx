@@ -12,26 +12,20 @@ const openHandler = (onOpen, p) => (e) => {
   onOpen(p, e.currentTarget);
 };
 
-/* Card photos are never of the project itself, so each one says what it shows. */
-const photoLabel = (img) => (img.kind === "location" ? `Location photo · ${img.place}` : "Representative photo");
-
 function CardPhoto({ img }) {
   const src = (w) => `/projects/${img.file}-${w}.webp`;
   return (
-    <>
-      <img
-        className="pg-photo"
-        src={src(1200)}
-        srcSet={`${src(640)} 640w, ${src(1200)} 1200w`}
-        sizes="(max-width: 700px) 100vw, 600px"
-        width="1200"
-        height="750"
-        alt={img.alt}
-        loading="lazy"
-        decoding="async"
-      />
-      <span className="pg-photo-label">{photoLabel(img)}</span>
-    </>
+    <img
+      className="pg-photo"
+      src={src(1200)}
+      srcSet={`${src(640)} 640w, ${src(1200)} 1200w`}
+      sizes="(max-width: 700px) 100vw, 600px"
+      width="1200"
+      height="750"
+      alt={img.alt}
+      loading="lazy"
+      decoding="async"
+    />
   );
 }
 

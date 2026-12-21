@@ -60,18 +60,6 @@ export const css = `
 .pg-card:hover .dw-plate, .pg-card:hover .pg-photo,
 .pg-card:focus-visible .dw-plate, .pg-card:focus-visible .pg-photo { transform: scale(1.03); opacity: 1; }
 .pg-card:focus-visible .pg-card-media { outline: 1px solid #fff; outline-offset: 6px; }
-.pg-photo-label {
-  position: absolute;
-  left: 12px;
-  bottom: 12px;
-  padding: 4px 8px;
-  border-radius: 2px;
-  background: rgba(0,0,0,0.6);
-  font-size: 11px;
-  letter-spacing: 0.02em;
-  color: rgba(255,255,255,0.8);
-  pointer-events: none;
-}
 .pg-credits {
   margin-top: 120px;
   max-width: 60em;

@@ -18,8 +18,8 @@
  *   cardImage     the Portfolio grid photo, in public/projects/<file>-{640,1200}.webp.
  *                 kind "location": the project's street, not the project itself.
  *                 kind "representative": similar infrastructure elsewhere.
- *                 None of these shows the project; each card says which kind it
- *                 is, and `credit` feeds the attribution list under the grid.
+ *                 None of these shows the project; the credits note under the grid
+ *                 says so, and `credit` feeds its attribution list.
  */
 
 export const PROJECTS = [
