@@ -81,8 +81,9 @@ export default function ProjectsGallery() {
         <header className="pg-head">
           <h1 className="pg-title">Portfolio</h1>
           <p className="pg-lead">
-            Selected public works projects in Roseville, California, spanning transportation, stormwater, water
-            resources and site civil design, from design and consultant coordination through construction management.
+            Public works projects from my time as a civil engineer with the City of Roseville, covering
+            transportation, stormwater, water resources and site civil work. My roles ranged from design and
+            consultant coordination to project and construction management.
           </p>
         </header>
 

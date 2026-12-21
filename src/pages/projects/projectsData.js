@@ -16,7 +16,7 @@
  *   figures       authentic drawings/maps for the scope section, as
  *                 { src, width, height, alt, caption, credit, href }
  *   gallery       authentic project photos (same shape); omit when none exist
- *   sources       public references
+ *   sources       public project links (optional)
  *   hero          illustrative linework from drawings.jsx, used on the project page.
  *                 Give a project `image: { src, alt }` to show a photo there instead.
  *   cardImage     the Portfolio grid photo, in public/projects/<file>-{640,1200}.webp.
@@ -32,7 +32,7 @@ export const PROJECTS = [
     title: "Atlantic/Vernon Street Traffic Improvements",
     discipline: "Transportation",
     summary:
-      "Traffic-calming improvements along an S-curve to reduce collision risk and improve pedestrian and bicycle access.",
+      "Traffic calming on the Atlantic/Vernon S-curve to reduce collisions and improve pedestrian and bicycle access.",
     location: "Roseville, CA",
     agency: "City of Roseville",
     hero: { kind: "street", seed: 21 },
@@ -50,8 +50,7 @@ export const PROJECTS = [
       },
     },
     overview: [
-      "Traffic-calming improvements along the S-curve between Lincoln and Yosemite streets, designed to reduce collision risk and improve pedestrian and bicycle access.",
-      "The City estimated construction at $1 million, including approximately $487,000 in state highway safety grant funding.",
+      "Traffic-calming improvements on the S-curve between Lincoln and Yosemite streets, aimed at reducing collisions and improving pedestrian and bicycle access. The construction estimate was $1 million.",
     ],
     scope: [
       "Lane reductions",
@@ -64,23 +63,22 @@ export const PROJECTS = [
     contributions: [
       {
         title: "Consultant coordination",
-        text: "Collaborated with Bennett Engineering to develop the plans, specifications and estimates (PS&E).",
+        text: "I collaborated with Bennett Engineering to develop the plans, specifications and estimates (PS&E).",
       },
       {
         title: "Design development and review",
-        text: "Contributed to design development and consultant design review through completion of the design phase.",
+        text: "Contributed to design development and reviewed the consultant’s design submittals through completion of design.",
       },
     ],
     roles: ["Design and consultant coordination"],
     consultants: ["Bennett Engineering"],
-    value: "$1M construction estimate",
     figures: [
       {
         src: "/projects/docs/atlantic-vernon-plan.webp",
         width: 1109,
         height: 620,
         alt: "Project plan over an aerial photo of the Atlantic/Vernon S-curve between Lincoln and Yosemite streets, with a legend for bike lane median, landscaped median, crosswalks and the Folsom access lane",
-        caption: "Project plan: bike lane median, landscaped medians, crosswalks and the Folsom access lane along the S-curve.",
+        caption: "Project plan: bike lane median, landscaped medians, crosswalks and the Folsom access lane.",
         credit: "City of Roseville",
         href: "https://www.roseville.ca.gov/public_works/current_projects/atlantic_vernon_street_traffic_improvements.php",
       },
@@ -89,17 +87,16 @@ export const PROJECTS = [
         width: 1200,
         height: 654,
         alt: "Map of the project area along Atlantic and Vernon streets, with Jefferson, Folsom and Walnut intersections highlighted",
-        caption: "Project area along the Vernon/Atlantic S-curve between Lincoln and Yosemite streets.",
+        caption: "Project limits, Lincoln Street to Yosemite Street.",
         credit: "City of Roseville",
         href: "https://www.roseville.ca.gov/public_works/current_projects/atlantic_vernon_street_traffic_improvements.php",
       },
     ],
     sources: [
       {
-        label: "City project page",
+        label: "Project page",
         href: "https://www.roseville.ca.gov/public_works/current_projects/atlantic_vernon_street_traffic_improvements.php",
       },
-      { label: "June 30 reopening notice", href: "https://www.roseville.ca.gov/articles/827.php" },
     ],
   },
   {
@@ -107,7 +104,7 @@ export const PROJECTS = [
     title: "Soundwall Rehabilitation and Beautification Project",
     discipline: "Infrastructure Rehabilitation",
     summary:
-      "A citywide program to structurally rehabilitate City-owned soundwalls and develop aesthetic improvement designs.",
+      "Structural rehabilitation and aesthetic improvements for City-owned soundwalls citywide.",
     location: "Roseville, CA",
     agency: "City of Roseville",
     hero: { kind: "site", seed: 22 },
@@ -124,25 +121,24 @@ export const PROJECTS = [
       },
     },
     overview: [
-      "A citywide program to structurally rehabilitate City-owned soundwalls and develop aesthetic improvement designs consistent with applicable Covenants, Conditions & Restrictions (CC&Rs) and Architectural Design Guidelines.",
-      "The project remains in design.",
+      "A citywide program to repair City-owned soundwalls and improve their appearance within the limits of each neighborhood’s Covenants, Conditions & Restrictions (CC&Rs) and Architectural Design Guidelines.",
     ],
     scope: [
       "Structural rehabilitation of City-owned soundwalls",
-      "Aesthetic improvement designs consistent with CC&Rs and Architectural Design Guidelines",
+      "Aesthetic improvements consistent with CC&Rs and Architectural Design Guidelines",
     ],
     contributions: [
       {
         title: "Structural rehabilitation",
-        text: "Personally conducted soundwall condition assessments, coordinated structural repair requirements with the City structural engineer and prepared rehabilitation plans.",
+        text: "I conducted the soundwall condition assessments, coordinated repair requirements with the City structural engineer and prepared the rehabilitation plans.",
       },
       {
         title: "Beautification",
-        text: "Collaborated with Mark Thomas to develop a beautification report, design alternatives, implementation cost estimates and a feasibility report.",
+        text: "Worked with Mark Thomas on the beautification report, design alternatives, implementation cost estimates and feasibility report.",
       },
       {
         title: "GIS and asset management",
-        text: "Developed the GIS database and interactive map that document soundwall condition and maintenance responsibility. The map is publicly available on the City website.",
+        text: "Built the GIS database and public interactive map that track soundwall condition and maintenance responsibility.",
       },
     ],
     roles: ["Design engineer", "Project engineer"],
@@ -153,7 +149,7 @@ export const PROJECTS = [
         width: 800,
         height: 530,
         alt: "Citywide map of Roseville sound walls, color-coded as City of Roseville CFD/LLD maintained, City of Roseville, or private",
-        caption: "Roseville sound walls by maintenance responsibility: City CFD/LLD maintained, City-owned and private (2026).",
+        caption: "Citywide soundwall inventory by maintenance responsibility: CFD/LLD maintained, City-owned and private (2026).",
         credit: "City of Roseville",
         href: "https://www.roseville.ca.gov/public_works/street_maintenance/sound_walls_sidewalks.php",
       },
@@ -161,7 +157,10 @@ export const PROJECTS = [
     software: ["GIS"],
     status: "In design",
     sources: [
-      { label: "City soundwall map", href: "https://www.roseville.ca.gov/public_works/street_maintenance/sound_walls_sidewalks.php" },
+      {
+        label: "Soundwall map",
+        href: "https://www.roseville.ca.gov/public_works/street_maintenance/sound_walls_sidewalks.php",
+      },
       {
         label: "GIS soundwall layer",
         href: "https://ags.roseville.ca.us/arcgis/rest/services/PublicServices/AccessRestrictionInfrastructure/FeatureServer/0",
@@ -172,7 +171,7 @@ export const PROJECTS = [
     slug: "cirby-creek-bank-repair",
     title: "Cirby Creek Bank Repair Project",
     discipline: "Water Resources",
-    summary: "Creek bank repair to address erosion and improve bank stability along Cirby Creek.",
+    summary: "Bank repair to address erosion and stabilize the channel bank along Cirby Creek.",
     location: "Roseville, CA",
     agency: "City of Roseville",
     hero: { kind: "floodplain", seed: 23 },
@@ -188,35 +187,27 @@ export const PROJECTS = [
       },
     },
     overview: [
-      "A creek bank repair project to address erosion and improve bank stability along Cirby Creek.",
-      "The California Water Boards record identifies the City-owned project site (Place ID 879148).",
+      "Repair of an eroding creek bank along Cirby Creek to restore bank stability.",
     ],
-    scope: ["Erosion repair along the creek bank", "Bank stability improvements"],
+    scope: ["Erosion repair along the creek bank", "Bank stabilization"],
     contributions: [
       {
         title: "Design review",
-        text: "Reviewed the 30%, 60% and 90% design submittals for technical adequacy, constructability, City engineering standards and environmental requirements.",
+        text: "I reviewed the 30%, 60% and 90% design submittals for technical adequacy, constructability, conformance with City engineering standards and environmental requirements.",
       },
       {
         title: "Project administration",
-        text: "Monitored project progress and administered progress payments.",
+        text: "Monitored progress and administered progress payments.",
       },
     ],
     roles: ["Design review", "Project administration"],
-    sources: [
-      {
-        label: "California Water Boards site record",
-        href: "https://ciwqs.waterboards.ca.gov/ciwqs/readOnly/CiwqsReportServlet?placeID=879148&reportName=facilityAtAGlance",
-      },
-      { label: "Bid listing", href: "https://bidbanana.com/contract/a7XxmWPUPPUoPDgaccJY" },
-    ],
   },
   {
     slug: "royer-park-ada-improvements",
     title: "Royer Park ADA Improvement Project",
     discipline: "Site Civil",
     summary:
-      "Accessibility upgrades throughout Royer Park to meet ADA requirements and improve pedestrian access and connectivity.",
+      "ADA upgrades to curb ramps, walkways and pedestrian routes throughout Royer Park.",
     location: "Roseville, CA",
     agency: "City of Roseville",
     hero: { kind: "park", seed: 24 },
@@ -233,7 +224,7 @@ export const PROJECTS = [
       },
     },
     overview: [
-      "Upgraded infrastructure throughout Royer Park to meet Americans with Disabilities Act (ADA) accessibility requirements and improve pedestrian access and connectivity.",
+      "The project upgraded infrastructure throughout Royer Park to meet ADA requirements and improve pedestrian access and connectivity.",
     ],
     scope: [
       "New ADA-compliant curb ramps and walkways",
@@ -243,7 +234,7 @@ export const PROJECTS = [
     contributions: [
       {
         title: "Survey and design",
-        text: "Personally performed preconstruction surveying and independently prepared the design plans in Civil 3D, the specifications and the engineer’s cost estimate.",
+        text: "I performed the preconstruction survey and independently prepared the Civil 3D design plans, specifications and engineer’s estimate.",
       },
       {
         title: "Construction management",
@@ -274,7 +265,7 @@ export const PROJECTS = [
       },
     },
     overview: [
-      "Municipal drainage improvements along various Roseville streets to improve surface runoff conveyance, stormwater infrastructure and roadway drainage, and to reduce localized flooding.",
+      "Drainage improvements on several Roseville streets to improve surface runoff conveyance and reduce localized flooding.",
     ],
     scope: [
       "Street regrading",
@@ -285,15 +276,15 @@ export const PROJECTS = [
     contributions: [
       {
         title: "Project management",
-        text: "Managed the project from 2021 to 2023.",
+        text: "I managed the project through design, bidding and construction.",
       },
       {
         title: "Design",
-        text: "Developed the grading and drainage designs and PS&E in Civil 3D, and oversaw surveying for grading.",
+        text: "Developed the grading and drainage design and PS&E in Civil 3D, and oversaw the grading survey.",
       },
       {
         title: "Construction management",
-        text: "Managed bidding, contractor coordination, construction inspections, progress payments and final acceptance.",
+        text: "Handled bidding, contractor coordination, inspections, progress payments and final acceptance.",
       },
     ],
     roles: ["Project manager"],
@@ -304,7 +295,7 @@ export const PROJECTS = [
     slug: "blue-oaks-boulevard-widening",
     title: "Blue Oaks Boulevard Roadway and Bridge Widening",
     discipline: "Transportation",
-    summary: "Phase 1 rehabilitated and resurfaced the roadway to prepare the corridor for future widening.",
+    summary: "Phase 1 pavement and drainage rehabilitation to prepare the corridor for widening.",
     location: "Roseville, CA",
     agency: "City of Roseville",
     hero: { kind: "grading", seed: 26 },
@@ -322,8 +313,7 @@ export const PROJECTS = [
       },
     },
     overview: [
-      "Phase 1 rehabilitated and resurfaced the roadway to prepare the corridor for future widening.",
-      "The broader widening program is intended to increase capacity and relieve a regional traffic bottleneck.",
+      "Phase 1 rehabilitated and resurfaced Blue Oaks Boulevard ahead of the corridor widening, which is intended to add capacity and relieve a regional traffic bottleneck.",
     ],
     scope: [
       "Pavement rehabilitation",
@@ -334,23 +324,23 @@ export const PROJECTS = [
     contributions: [
       {
         title: "Design",
-        text: "As design engineer, independently prepared the complete Phase 1 PS&E package in Civil 3D.",
+        text: "I independently prepared the complete Phase 1 PS&E package in Civil 3D.",
       },
       {
         title: "Construction management",
-        text: "As project engineer and resident engineer, oversaw construction through final acceptance, including contractor coordination, inspections, progress payments, change orders and quality control.",
+        text: "As project and resident engineer, oversaw construction through final acceptance, including contractor coordination, inspections, progress payments, change orders and quality control.",
       },
     ],
     notes: [
       {
         label: "Future phase",
-        text: "Phase 2 plans an additional westbound travel lane and a parallel bridge span over Industrial Avenue and the railroad corridor. The City’s estimated $30 million budget relates to the broader widening program, not Phase 1 alone.",
+        text: "Phase 2 is planned to add a westbound travel lane and a parallel bridge over Industrial Avenue and the railroad. The estimated $30 million budget covers the full widening program, not Phase 1.",
         figure: {
           src: "/projects/docs/blue-oaks-bridge-section.webp",
           width: 800,
           height: 318,
           alt: "Typical section of the proposed parallel bridges, with lane, bike lane, multi-use path and sidewalk widths",
-          caption: "Bridge typical section published with the design consultant announcement for the widening program.",
+          caption: "Proposed bridge typical section for the widening program.",
           credit: "Mark Thomas",
           href: "https://www.markthomas.com/news-updates/mark-thomas-selected-for-blue-oaks-boulevard-roadway-bridge-widening-project-in-roseville/",
         },
@@ -361,12 +351,8 @@ export const PROJECTS = [
     phase: "Phase 1",
     sources: [
       {
-        label: "City widening project page",
+        label: "Project page",
         href: "https://www.roseville.ca.gov/public_works/current_projects/blue_oaks_boulevard_roadway_bridge_widening.php",
-      },
-      {
-        label: "Design consultant announcement",
-        href: "https://www.markthomas.com/news-updates/mark-thomas-selected-for-blue-oaks-boulevard-roadway-bridge-widening-project-in-roseville/",
       },
     ],
   },
