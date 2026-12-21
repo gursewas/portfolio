@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
-import { useNavigate, useParams, useSearchParams } from "react-router-dom";
-import { CATEGORIES, PROJECTS } from "./projectsData";
+import { useNavigate, useParams } from "react-router-dom";
+import { PROJECTS } from "./projectsData";
 import { Plate } from "./drawings";
 import ProjectDetail from "./ProjectDetail";
 import { css } from "./styles";
@@ -12,15 +12,16 @@ const openHandler = (onOpen, p) => (e) => {
   onOpen(p, e.currentTarget);
 };
 
-function Card({ p, i, onOpen }) {
+function Card({ p, onOpen }) {
   return (
-    <a href={`/projects/${p.slug}`} className="pg-card" style={{ "--i": i }} onClick={openHandler(onOpen, p)}>
+    <a href={`/projects/${p.slug}`} className="pg-card" onClick={openHandler(onOpen, p)}>
       <div className="pg-card-media">
         <Plate {...p.hero} label={p.title} mode="card" />
       </div>
       <div className="pg-card-body">
         <h2 className="pg-card-title">{p.title}</h2>
         <p className="pg-card-disc">{p.discipline}</p>
+        <p className="pg-card-desc">{p.tagline}</p>
       </div>
     </a>
   );
@@ -29,12 +30,8 @@ function Card({ p, i, onOpen }) {
 export default function ProjectsGallery() {
   const { slug } = useParams();
   const navigate = useNavigate();
-  const [params, setParams] = useSearchParams();
   const trigger = useRef(null);
-  const filter = CATEGORIES.some((c) => c.id === params.get("category")) ? params.get("category") : "all";
-  const list = filter === "all" ? PROJECTS : PROJECTS.filter((p) => p.category === filter);
   const active = slug ? PROJECTS.find((p) => p.slug === slug) : null;
-  const query = params.toString() ? `?${params.toString()}` : "";
 
   // Unknown project link → back to the gallery.
   useEffect(() => {
@@ -44,7 +41,7 @@ export default function ProjectsGallery() {
   useEffect(() => {
     if (active) return undefined;
     const prev = document.title;
-    document.title = "Projects — Gursewak Singh";
+    document.title = "Portfolio — Gursewak Singh";
     return () => {
       document.title = prev;
     };
@@ -52,14 +49,11 @@ export default function ProjectsGallery() {
 
   const open = (p, el) => {
     trigger.current = el;
-    navigate(`/projects/${p.slug}${query}`);
+    navigate(`/projects/${p.slug}`);
   };
   const close = () => {
-    navigate(`/projects${query}`);
+    navigate("/projects");
     requestAnimationFrame(() => trigger.current?.focus({ preventScroll: true }));
-  };
-  const setFilter = (id) => {
-    setParams(id === "all" ? {} : { category: id }, { replace: true, preventScrollReset: true });
   };
 
   return (
@@ -68,32 +62,16 @@ export default function ProjectsGallery() {
 
       <div className="pg-inner">
         <header className="pg-head">
-          <h1 className="pg-title">Projects</h1>
+          <h1 className="pg-title">Portfolio</h1>
           <p className="pg-lead">
-            Concept studies in land, water and the public realm, exploring how infrastructure, ecology and design can
-            work as one system.
+            Concept studies in land development, stormwater, water resources and resilient public space. These are
+            sample projects created to illustrate approach, not completed professional work.
           </p>
-          <p className="pg-note">Sample projects for illustration, not completed professional work.</p>
         </header>
 
-        <nav className="pg-filters" aria-label="Filter projects by discipline">
-          {[{ id: "all", label: "All" }, ...CATEGORIES].map((c) => (
-            <button
-              key={c.id}
-              type="button"
-              className={`pg-filter ${filter === c.id ? "is-active" : ""}`}
-              aria-pressed={filter === c.id}
-              onClick={() => setFilter(c.id)}
-            >
-              {c.label}
-            </button>
-          ))}
-        </nav>
-
-        <p className="pg-sr" aria-live="polite">{`${list.length} projects shown`}</p>
-        <div className="pg-grid" key={filter}>
-          {list.map((p, i) => (
-            <Card key={p.slug} p={p} i={i} onOpen={open} />
+        <div className="pg-grid">
+          {PROJECTS.map((p) => (
+            <Card key={p.slug} p={p} onOpen={open} />
           ))}
         </div>
       </div>
@@ -101,9 +79,9 @@ export default function ProjectsGallery() {
       {active && (
         <ProjectDetail
           project={active}
-          list={list.includes(active) ? list : PROJECTS}
+          list={PROJECTS}
           onClose={close}
-          onNavigate={(p) => navigate(`/projects/${p.slug}${query}`, { replace: true })}
+          onNavigate={(p) => navigate(`/projects/${p.slug}`, { replace: true })}
         />
       )}
     </div>

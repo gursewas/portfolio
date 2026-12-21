@@ -16,79 +16,38 @@ export const css = `
 .pg-inner {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 140px 32px 160px;
+  padding: 112px 32px 160px;
 }
 
 /* ===== HEADER ===== */
 .pg-head {
-  max-width: 640px;
-  margin-bottom: 96px;
-  opacity: 0;
-  animation: pgFade 0.9s var(--ease) 0.05s forwards;
+  max-width: 600px;
+  margin-bottom: 80px;
 }
 .pg-title {
-  font-size: 14px;
+  font-size: clamp(32px, 4vw, 48px);
   font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  margin-bottom: 32px;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  margin-bottom: 20px;
 }
 .pg-lead {
-  font-size: clamp(24px, 2.8vw, 34px);
-  font-weight: 400;
-  line-height: 1.35;
-  letter-spacing: -0.015em;
-  margin-bottom: 24px;
+  font-size: 17px;
+  line-height: 1.7;
+  color: rgba(255,255,255,0.6);
 }
-.pg-note {
-  font-family: var(--mono);
-  font-size: 12px;
-  color: var(--muted);
-}
-
-/* ===== FILTERS ===== */
-.pg-filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 32px;
-  margin-bottom: 56px;
-}
-.pg-filter {
-  font: inherit;
-  background: none;
-  border: 0;
-  padding: 4px 0;
-  cursor: pointer;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: rgba(255,255,255,0.4);
-  border-bottom: 1px solid transparent;
-  transition: color 0.25s ease, border-color 0.25s ease;
-}
-.pg-filter:hover { color: #fff; }
-.pg-filter.is-active { color: #fff; border-bottom-color: #fff; }
-.pg-filter:focus-visible { outline: 1px solid #fff; outline-offset: 4px; }
 
 /* ===== GRID ===== */
-.pg-sr {
-  position: absolute; width: 1px; height: 1px;
-  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
-}
 .pg-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 88px 40px;
+  gap: 80px 40px;
 }
 .pg-card {
   display: block;
   color: inherit;
   text-decoration: none;
   outline: none;
-  opacity: 0;
-  animation: pgFade 0.7s var(--ease) forwards;
-  animation-delay: calc(var(--i) * 60ms);
 }
 .pg-card-media {
   aspect-ratio: 16 / 10;
@@ -100,23 +59,23 @@ export const css = `
 .pg-card:hover .dw-plate,
 .pg-card:focus-visible .dw-plate { transform: scale(1.03); opacity: 1; }
 .pg-card:focus-visible .pg-card-media { outline: 1px solid #fff; outline-offset: 6px; }
-.pg-card-body {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding-top: 20px;
-}
+.pg-card-body { padding-top: 22px; max-width: 34em; }
 .pg-card-title {
-  font-size: 18px;
+  font-size: 19px;
   font-weight: 500;
   letter-spacing: -0.005em;
+  margin-bottom: 4px;
 }
 .pg-card-disc {
   font-size: 13px;
   color: var(--muted);
-  transition: color 0.3s ease;
+  margin-bottom: 12px;
 }
-.pg-card:hover .pg-card-disc { color: #fff; }
+.pg-card-desc {
+  font-size: 15px;
+  line-height: 1.65;
+  color: rgba(255,255,255,0.7);
+}
 
 /* ===== DRAWING PLATES ===== */
 .dw-plate { display: block; width: 100%; height: 100%; }
@@ -343,7 +302,6 @@ export const css = `
 .pd-next:hover .pd-next-title .pg-arrow { transform: translateX(8px); }
 
 /* ===== MOTION ===== */
-@keyframes pgFade { to { opacity: 1; } }
 @keyframes pdIn { from { opacity: 0; transform: translateY(20px); } }
 @keyframes pdOut { to { opacity: 0; transform: translateY(12px); } }
 @keyframes pdContent { from { opacity: 0; } }
@@ -357,11 +315,10 @@ export const css = `
 }
 @media (max-width: 700px) {
   .pg-inner { padding: 72px 20px 112px; }
-  .pg-head { margin-bottom: 56px; }
-  .pg-filters { gap: 6px 22px; margin-bottom: 40px; }
-  .pg-filter { font-size: 11px; }
+  .pg-head { margin-bottom: 48px; }
+  .pg-lead { font-size: 16px; }
   .pg-grid { grid-template-columns: minmax(0, 1fr); gap: 56px; }
-  .pg-card-body { padding-top: 16px; }
+  .pg-card-body { padding-top: 18px; }
   .pd-bar { padding: 0 20px; height: 56px; }
   .pd-intro, .pd-wrap { padding-left: 20px; padding-right: 20px; }
   .pd-intro { padding-top: 56px; padding-bottom: 40px; }
@@ -375,7 +332,6 @@ export const css = `
 
 @media (prefers-reduced-motion: reduce) {
   .pg *, .pd, .pd * { animation: none !important; transition-duration: 0.01ms !important; }
-  .pg-head, .pg-card { opacity: 1 !important; }
   .dw-d { stroke-dasharray: none; stroke-dashoffset: 0; }
   .dw-fade { opacity: 1; }
 }
