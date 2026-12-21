@@ -91,6 +91,64 @@ export const PROJECTS = [
     ],
   },
   {
+    slug: "blue-oaks-boulevard-widening",
+    title: "Blue Oaks Boulevard Roadway and Bridge Widening",
+    discipline: "Transportation",
+    summary: "Phase 1 pavement and drainage rehabilitation to prepare the corridor for widening.",
+    location: "Roseville, CA",
+    agency: "City of Roseville",
+    hero: { kind: "grading", seed: 26 },
+    cardImage: {
+      file: "blue-oaks",
+      alt: "Blue Oaks Boulevard in Roseville, photographed in 2012",
+      kind: "location",
+      place: "Blue Oaks Blvd., Roseville, 2012",
+      credit: {
+        title: "Roseville CA: Blue Oaks Blvd.",
+        author: "UncleVinny",
+        license: "CC BY 3.0",
+        licenseUrl: "https://creativecommons.org/licenses/by/3.0/",
+        source: "https://commons.wikimedia.org/wiki/File:Roseville_CA,_Blue_Oaks_Blvd._-_panoramio.jpg",
+      },
+    },
+    overview: [
+      "Phase 1 rehabilitated and resurfaced Blue Oaks Boulevard ahead of the corridor widening, which is intended to add capacity and relieve a regional traffic bottleneck.",
+    ],
+    scope: [
+      "Pavement rehabilitation",
+      "Drainage infrastructure upgrades",
+      "Striping improvements",
+      "Traffic detection loop upgrades",
+    ],
+    contributions: [
+      {
+        title: "Design",
+        text: "I independently prepared the complete Phase 1 PS&E package in Civil 3D.",
+      },
+      {
+        title: "Construction management",
+        text: "As project and resident engineer, oversaw construction through final acceptance, including contractor coordination, inspections, progress payments, change orders and quality control.",
+      },
+    ],
+    notes: [
+      {
+        label: "Future phase",
+        text: "Phase 2 is planned to add a westbound travel lane and a parallel bridge over Industrial Avenue and the railroad. The estimated $30 million budget covers the full widening program, not Phase 1.",
+        figure: {
+          src: "/projects/docs/blue-oaks-bridge-section.webp",
+          width: 800,
+          height: 318,
+          alt: "Typical section of the proposed parallel bridges, with lane, bike lane, multi-use path and sidewalk widths",
+          caption: "Proposed bridge typical section for the widening program.",
+          credit: "Mark Thomas",
+        },
+      },
+    ],
+    roles: ["Design engineer", "Project engineer", "Resident engineer"],
+    software: ["Civil 3D"],
+    phase: "Phase 1",
+  },
+  {
     slug: "soundwall-rehabilitation-beautification",
     title: "Soundwall Rehabilitation and Beautification",
     discipline: "Infrastructure Rehabilitation",
@@ -270,63 +328,5 @@ export const PROJECTS = [
     roles: ["Project manager"],
     software: ["Civil 3D"],
     duration: "2021–2023",
-  },
-  {
-    slug: "blue-oaks-boulevard-widening",
-    title: "Blue Oaks Boulevard Roadway and Bridge Widening",
-    discipline: "Transportation",
-    summary: "Phase 1 pavement and drainage rehabilitation to prepare the corridor for widening.",
-    location: "Roseville, CA",
-    agency: "City of Roseville",
-    hero: { kind: "grading", seed: 26 },
-    cardImage: {
-      file: "blue-oaks",
-      alt: "Blue Oaks Boulevard in Roseville, photographed in 2012",
-      kind: "location",
-      place: "Blue Oaks Blvd., Roseville, 2012",
-      credit: {
-        title: "Roseville CA: Blue Oaks Blvd.",
-        author: "UncleVinny",
-        license: "CC BY 3.0",
-        licenseUrl: "https://creativecommons.org/licenses/by/3.0/",
-        source: "https://commons.wikimedia.org/wiki/File:Roseville_CA,_Blue_Oaks_Blvd._-_panoramio.jpg",
-      },
-    },
-    overview: [
-      "Phase 1 rehabilitated and resurfaced Blue Oaks Boulevard ahead of the corridor widening, which is intended to add capacity and relieve a regional traffic bottleneck.",
-    ],
-    scope: [
-      "Pavement rehabilitation",
-      "Drainage infrastructure upgrades",
-      "Striping improvements",
-      "Traffic detection loop upgrades",
-    ],
-    contributions: [
-      {
-        title: "Design",
-        text: "I independently prepared the complete Phase 1 PS&E package in Civil 3D.",
-      },
-      {
-        title: "Construction management",
-        text: "As project and resident engineer, oversaw construction through final acceptance, including contractor coordination, inspections, progress payments, change orders and quality control.",
-      },
-    ],
-    notes: [
-      {
-        label: "Future phase",
-        text: "Phase 2 is planned to add a westbound travel lane and a parallel bridge over Industrial Avenue and the railroad. The estimated $30 million budget covers the full widening program, not Phase 1.",
-        figure: {
-          src: "/projects/docs/blue-oaks-bridge-section.webp",
-          width: 800,
-          height: 318,
-          alt: "Typical section of the proposed parallel bridges, with lane, bike lane, multi-use path and sidewalk widths",
-          caption: "Proposed bridge typical section for the widening program.",
-          credit: "Mark Thomas",
-        },
-      },
-    ],
-    roles: ["Design engineer", "Project engineer", "Resident engineer"],
-    software: ["Civil 3D"],
-    phase: "Phase 1",
   },
 ];
