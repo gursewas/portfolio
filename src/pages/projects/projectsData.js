@@ -100,15 +100,14 @@ export const PROJECTS = [
     hero: { kind: "grading", seed: 26 },
     cardImage: {
       file: "blue-oaks",
-      alt: "Blue Oaks Boulevard in Roseville, photographed in 2012",
+      alt: "Aerial view of Blue Oaks Boulevard at Foothills Boulevard and its bridge over Industrial Avenue and the railroad in Roseville",
       kind: "location",
-      place: "Blue Oaks Blvd., Roseville, 2012",
+      place: "Blue Oaks Blvd. at Foothills Blvd., Roseville (aerial)",
       credit: {
-        title: "Roseville CA: Blue Oaks Blvd.",
-        author: "UncleVinny",
-        license: "CC BY 3.0",
-        licenseUrl: "https://creativecommons.org/licenses/by/3.0/",
-        source: "https://commons.wikimedia.org/wiki/File:Roseville_CA,_Blue_Oaks_Blvd._-_panoramio.jpg",
+        title: "NAIP Plus orthoimagery, Blue Oaks Blvd.",
+        author: "USGS / USDA, The National Map",
+        license: "Public domain",
+        source: "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
       },
     },
     overview: [
