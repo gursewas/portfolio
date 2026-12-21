@@ -1,22 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { Plate } from "./drawings";
+import ProjectMedia from "./ProjectMedia";
 import ArrowIcon from "./ArrowIcon";
 
 const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-/* A drawing set into the narrative, with a one-line caption. */
-function Figure({ fig }) {
-  return (
-    <figure className="pd-fig">
-      <div className="pd-fig-plate">
-        <Plate kind={fig.kind} seed={fig.seed} variant={fig.variant} code={fig.code} label={fig.title} mode="full" />
-      </div>
-      <figcaption>
-        <span>{fig.title}</span> {fig.caption}
-      </figcaption>
-    </figure>
-  );
-}
 
 /* Small label on the left, prose on the right: one alignment for every block. */
 const Block = ({ label, children }) => (
@@ -33,7 +19,11 @@ export default function ProjectDetail({ project: p, list, onClose, onNavigate })
   const idx = list.indexOf(p);
   const prev = list[(idx - 1 + list.length) % list.length];
   const next = list[(idx + 1) % list.length];
-  const [lead, gallery] = [p.figures[0], p.figures.slice(1)];
+  const details = [
+    [p.roles.length > 1 ? "Roles" : "Role", p.roles.join(", ")],
+    ["Collaborators", p.collaborators?.join(", ")],
+    ["Software", p.software?.join(", ")],
+  ].filter(([, v]) => v);
 
   // Lock page scroll and move focus into the dialog.
   useEffect(() => {
@@ -126,15 +116,14 @@ export default function ProjectDetail({ project: p, list, onClose, onNavigate })
         {/* Introduction */}
         <header className="pd-intro">
           <h2 id="pd-title" className="pd-title">{p.title}</h2>
-          <p className="pd-tagline">{p.tagline}</p>
-          <p className="pd-meta">{[p.location, p.discipline, p.area, p.year].join("  ·  ")}</p>
+          <p className="pd-tagline">{p.summary}</p>
+          <p className="pd-meta">{[p.location, p.discipline, p.status].filter(Boolean).join("  ·  ")}</p>
         </header>
         <div className="pd-hero">
-          <Plate {...p.hero} label={p.title} mode="card" />
+          <ProjectMedia project={p} />
         </div>
 
         <div className="pd-wrap">
-          {/* Overview */}
           <Block label="Overview">
             <p className="pd-lead">{p.overview[0]}</p>
             {p.overview.slice(1).map((t) => (
@@ -142,12 +131,18 @@ export default function ProjectDetail({ project: p, list, onClose, onNavigate })
             ))}
           </Block>
 
-          {lead && <Figure fig={lead} />}
+          {/* The overall project, then my part in it */}
+          <Block label="Project scope">
+            <ul className="pd-list pd-list-plain">
+              {p.scope.map((s) => (
+                <li key={s}>{s}</li>
+              ))}
+            </ul>
+          </Block>
 
-          {/* Engineering approach */}
-          <Block label="Challenge">
+          <Block label="My role">
             <ul className="pd-list">
-              {p.challenges.map((c) => (
+              {p.contributions.map((c) => (
                 <li key={c.title}>
                   <strong>{c.title}.</strong> {c.text}
                 </li>
@@ -155,51 +150,39 @@ export default function ProjectDetail({ project: p, list, onClose, onNavigate })
             </ul>
           </Block>
 
-          <Block label="Approach">
-            <ul className="pd-list">
-              {p.approach.map((s) => (
-                <li key={s.title}>
-                  <strong>{s.title}.</strong> {s.text}
-                </li>
-              ))}
-            </ul>
-            <p>{p.sustainability.text}</p>
-          </Block>
+          {p.notes?.map((n) => (
+            <Block key={n.label} label={n.label}>
+              <p>{n.text}</p>
+            </Block>
+          ))}
 
-          <Block label="Scope">
+          <Block label="Details">
             <dl className="pd-scope">
-              <div>
-                <dt>Role</dt>
-                <dd>{p.services.join(", ")}</dd>
-              </div>
-              <div>
-                <dt>Tools</dt>
-                <dd>{p.tools.join(", ")}</dd>
-              </div>
-              <div>
-                <dt>Deliverables</dt>
-                <dd>{p.deliverables.map(([, name]) => name).join(", ")}</dd>
-              </div>
+              {details.map(([term, value]) => (
+                <div key={term}>
+                  <dt>{term}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
             </dl>
           </Block>
 
-          <Block label="Outcome">
-            <ul className="pd-list pd-list-plain">
-              {p.outcomes.map((o) => (
-                <li key={o}>{o}</li>
-              ))}
-            </ul>
-          </Block>
+          {p.sources && (
+            <Block label="Sources">
+              <ul className="pd-sources">
+                {p.sources.map((src) => (
+                  <li key={src.href}>
+                    <a href={src.href} target="_blank" rel="noopener noreferrer">
+                      {src.label}
+                      <span className="pd-visually-hidden"> (opens in a new tab)</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </Block>
+          )}
 
-          {/* Gallery */}
-          {gallery.map((fig) => (
-            <Figure key={fig.code + fig.title} fig={fig} />
-          ))}
-
-          <p className="pd-disclaimer">
-            Sample concept study, created to illustrate approach and presentation. It is not completed professional work;
-            locations, quantities and results are illustrative.
-          </p>
+          {!p.image && <p className="pd-disclaimer">Linework images are illustrative and do not depict project plans.</p>}
 
           <button type="button" className="pd-next" onClick={() => onNavigate(next)}>
             <span className="pd-next-label">Next project</span>
