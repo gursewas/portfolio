@@ -148,8 +148,15 @@ export const detailCss = `
 .pd-role h4 { font-size: 17px; font-weight: 500; color: var(--ink); margin-bottom: 4px; }
 .pd-role p { font-size: 17px; }
 
+/* Technical expertise: terms divided by middots. Each line's leading dot is
+   clipped by the wrapper, so lines break only between whole terms. */
+.pd-tags-wrap { overflow: hidden; max-width: 40em; }
+.pd-tags { list-style: none; display: flex; flex-wrap: wrap; margin-left: -1.4em; font-size: 16px; font-weight: 400; line-height: 1.9; color: var(--text); }
+.pd-tags li { white-space: nowrap; }
+.pd-tags li::before { content: "·"; display: inline-block; width: 1.4em; text-align: center; color: var(--muted); }
+
 /* Figures: large, square-cornered, captioned */
-.pd-figs { margin-top: 48px; display: grid; gap: 48px; }
+.pd-figs { margin-top: 48px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; }
 .pd-fig { margin: 0; }
 .pd-fig-btn {
   display: block;
@@ -257,6 +264,7 @@ export const detailCss = `
   .pd-figs { margin-top: 36px; gap: 36px; }
   .pd-fig, .pd-fig + .pd-fig { margin-left: calc(-1 * var(--gutter)); margin-right: calc(-1 * var(--gutter)); }
   .pd-fig figcaption { padding: 0 var(--gutter); }
+  .pd-credit { white-space: normal; }
   .pd-nav { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .pd-nav { margin-top: 80px; }
   .pd-nav-link.is-next { text-align: left; align-items: flex-start; }
