@@ -218,7 +218,7 @@ export const PROJECTS = [
     title: "Roseville Drainage Improvement Project",
     discipline: "Stormwater",
     summary:
-      "Street drainage improvements to improve runoff conveyance and roadway drainage and reduce localized flooding.",
+      "Drainage infrastructure and street grading improvements to improve runoff conveyance and roadway drainage and reduce localized flooding.",
     location: "Roseville, CA",
     hero: { kind: "utility", seed: 25 },
     cardImage: {
