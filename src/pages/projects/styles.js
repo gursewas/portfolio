@@ -20,10 +20,8 @@ export const css = `
 }
 
 /* ===== HEADER =====
-   Centred title over a description that spans the grid's full width. */
+   Centred title above a hairline rule. */
 .pg-head {
-  display: grid;
-  row-gap: 28px;
   text-align: center;
   padding-bottom: 44px;
   margin-bottom: 56px;
@@ -34,11 +32,6 @@ export const css = `
   font-weight: 300;
   letter-spacing: -0.035em;
   line-height: 0.95;
-}
-.pg-lead {
-  font-size: 17px;
-  line-height: 1.6;
-  color: rgba(255,255,255,0.78);
 }
 
 /* ===== GRID ===== */
@@ -128,8 +121,7 @@ export const css = `
 @media (max-width: 700px) {
   .pg-inner { padding: 48px 20px 112px; }
   .pg-head { row-gap: 18px; padding-bottom: 32px; margin-bottom: 40px; }
-  .pg-lead { font-size: 16px; }
-  .pg-grid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
+    .pg-grid { grid-template-columns: minmax(0, 1fr); gap: 48px; }
   .pg-card-body { padding-top: 16px; }
 }
 
