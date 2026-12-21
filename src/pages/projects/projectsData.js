@@ -13,8 +13,13 @@
  *   notes         optional extra sections, as { label, text }
  *   roles, collaborators, software, status   the detail page's "Details" list
  *   sources       public references
- *   hero          illustrative linework from drawings.jsx (no project photos yet).
- *                 Give a project `image: { src, alt }` to show a photo instead.
+ *   hero          illustrative linework from drawings.jsx, used on the project page.
+ *                 Give a project `image: { src, alt }` to show a photo there instead.
+ *   cardImage     the Portfolio grid photo, in public/projects/<file>-{640,1200}.webp.
+ *                 kind "location": the project's street, not the project itself.
+ *                 kind "representative": similar infrastructure elsewhere.
+ *                 None of these shows the project; each card says which kind it
+ *                 is, and `credit` feeds the attribution list under the grid.
  */
 
 export const PROJECTS = [
@@ -26,6 +31,19 @@ export const PROJECTS = [
       "Traffic-calming improvements along an S-curve to reduce collision risk and improve pedestrian and bicycle access.",
     location: "Roseville, CA",
     hero: { kind: "street", seed: 21 },
+    cardImage: {
+      file: "atlantic-vernon",
+      alt: "Vernon Street gateway arch and landscaped median in downtown Roseville",
+      kind: "location",
+      place: "Vernon Street, Roseville",
+      credit: {
+        title: "Vernon Street Arch In Downtown Roseville Ca.",
+        author: "Noah_Loverbear",
+        license: "CC BY-SA 3.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+        source: "https://commons.wikimedia.org/wiki/File:Vernon_Street_Arch_In_Downtown_Roseville_Ca._-_panoramio.jpg",
+      },
+    },
     overview: [
       "Traffic-calming improvements along the S-curve between Lincoln and Yosemite streets, designed to reduce collision risk and improve pedestrian and bicycle access.",
       "The City estimated construction at $1 million, including approximately $487,000 in state highway safety grant funding.",
@@ -66,6 +84,18 @@ export const PROJECTS = [
       "A citywide program to structurally rehabilitate City-owned soundwalls and develop aesthetic improvement designs.",
     location: "Roseville, CA",
     hero: { kind: "site", seed: 22 },
+    cardImage: {
+      file: "soundwall",
+      alt: "Concrete soundwall along a residential street",
+      kind: "representative",
+      credit: {
+        title: "I-95 Noise Wall Pelham Manor",
+        author: "Transpoman",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        source: "https://commons.wikimedia.org/wiki/File:I-95_Noise_Wall_Pelham_Manor.jpg",
+      },
+    },
     overview: [
       "A citywide program to structurally rehabilitate City-owned soundwalls and develop aesthetic improvement designs consistent with applicable Covenants, Conditions & Restrictions (CC&Rs) and Architectural Design Guidelines.",
       "The project remains in design.",
@@ -107,6 +137,17 @@ export const PROJECTS = [
     summary: "Creek bank repair to address erosion and improve bank stability along Cirby Creek.",
     location: "Roseville, CA",
     hero: { kind: "floodplain", seed: 23 },
+    cardImage: {
+      file: "cirby-creek",
+      alt: "Rock riprap placed along a repaired waterside bank",
+      kind: "representative",
+      credit: {
+        title: "Corps completes Yolo Bypass levee repairs",
+        author: "U.S. Army Corps of Engineers, Sacramento District",
+        license: "Public domain",
+        source: "https://commons.wikimedia.org/wiki/File:Corps_completes_Yolo_Bypass_levee_repairs_(6792076725).jpg",
+      },
+    },
     overview: [
       "A creek bank repair project to address erosion and improve bank stability along Cirby Creek.",
       "The California Water Boards record identifies the City-owned project site (Place ID 879148).",
@@ -139,6 +180,18 @@ export const PROJECTS = [
       "Accessibility upgrades throughout Royer Park to meet ADA requirements and improve pedestrian access and connectivity.",
     location: "Roseville, CA",
     hero: { kind: "park", seed: 24 },
+    cardImage: {
+      file: "royer-park",
+      alt: "Concrete sidewalk ramp with tactile paving at a curb",
+      kind: "representative",
+      credit: {
+        title: "Long gradual sidewalk ramp to tactile paving and curb cut",
+        author: "Ezekielf",
+        license: "CC0",
+        licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
+        source: "https://commons.wikimedia.org/wiki/File:Long_gradual_sidewalk_ramp_to_tactile_paving_and_curb_cut_in_Colchester_VT.jpg",
+      },
+    },
     overview: [
       "Upgraded infrastructure throughout Royer Park to meet Americans with Disabilities Act (ADA) accessibility requirements and improve pedestrian access and connectivity.",
     ],
@@ -168,6 +221,18 @@ export const PROJECTS = [
       "Street drainage improvements to improve runoff conveyance and roadway drainage and reduce localized flooding.",
     location: "Roseville, CA",
     hero: { kind: "utility", seed: 25 },
+    cardImage: {
+      file: "drainage",
+      alt: "Curb inlet and storm drain grate at a street gutter",
+      kind: "representative",
+      credit: {
+        title: "Storm drain, South Six Street at East Santa Clara Street",
+        author: "Mxn",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        source: "https://commons.wikimedia.org/wiki/File:Storm_drain,_South_Six_Street_at_East_Santa_Clara_Street,_San_Jose,_California.jpg",
+      },
+    },
     overview: [
       "Municipal drainage improvements along various Roseville streets to improve surface runoff conveyance, stormwater infrastructure and roadway drainage, and to reduce localized flooding.",
     ],
@@ -202,6 +267,19 @@ export const PROJECTS = [
     summary: "Phase 1 rehabilitated and resurfaced the roadway to prepare the corridor for future widening.",
     location: "Roseville, CA",
     hero: { kind: "grading", seed: 26 },
+    cardImage: {
+      file: "blue-oaks",
+      alt: "Blue Oaks Boulevard in Roseville, photographed in 2012",
+      kind: "location",
+      place: "Blue Oaks Blvd., Roseville, 2012",
+      credit: {
+        title: "Roseville CA: Blue Oaks Blvd.",
+        author: "UncleVinny",
+        license: "CC BY 3.0",
+        licenseUrl: "https://creativecommons.org/licenses/by/3.0/",
+        source: "https://commons.wikimedia.org/wiki/File:Roseville_CA,_Blue_Oaks_Blvd._-_panoramio.jpg",
+      },
+    },
     overview: [
       "Phase 1 rehabilitated and resurfaced the roadway to prepare the corridor for future widening.",
       "The broader widening program is intended to increase capacity and relieve a regional traffic bottleneck.",

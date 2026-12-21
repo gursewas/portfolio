@@ -12,11 +12,34 @@ const openHandler = (onOpen, p) => (e) => {
   onOpen(p, e.currentTarget);
 };
 
+/* Card photos are never of the project itself, so each one says what it shows. */
+const photoLabel = (img) => (img.kind === "location" ? `Location photo · ${img.place}` : "Representative photo");
+
+function CardPhoto({ img }) {
+  const src = (w) => `/projects/${img.file}-${w}.webp`;
+  return (
+    <>
+      <img
+        className="pg-photo"
+        src={src(1200)}
+        srcSet={`${src(640)} 640w, ${src(1200)} 1200w`}
+        sizes="(max-width: 700px) 100vw, 600px"
+        width="1200"
+        height="750"
+        alt={img.alt}
+        loading="lazy"
+        decoding="async"
+      />
+      <span className="pg-photo-label">{photoLabel(img)}</span>
+    </>
+  );
+}
+
 function Card({ p, onOpen }) {
   return (
     <a href={`/projects/${p.slug}`} className="pg-card" onClick={openHandler(onOpen, p)}>
       <div className="pg-card-media">
-        <ProjectMedia project={p} />
+        {p.cardImage ? <CardPhoto img={p.cardImage} /> : <ProjectMedia project={p} />}
       </div>
       <div className="pg-card-body">
         <h2 className="pg-card-title">{p.title}</h2>
@@ -74,6 +97,32 @@ export default function ProjectsGallery() {
             <Card key={p.slug} p={p} onOpen={open} />
           ))}
         </div>
+
+        <section className="pg-credits" aria-labelledby="pg-credits-title">
+          <h2 id="pg-credits-title">Photo credits</h2>
+          <p>
+            Card photos show the project location or comparable infrastructure, not the completed projects. Images are
+            cropped and resized from Wikimedia Commons.
+          </p>
+          <ul>
+            {PROJECTS.filter((p) => p.cardImage).map(({ slug, title, cardImage: { credit: c } }) => (
+              <li key={slug}>
+                {title}:{" "}
+                <a href={c.source} target="_blank" rel="noopener noreferrer">
+                  “{c.title}”
+                </a>{" "}
+                by {c.author},{" "}
+                {c.licenseUrl ? (
+                  <a href={c.licenseUrl} target="_blank" rel="noopener noreferrer">
+                    {c.license}
+                  </a>
+                ) : (
+                  c.license.toLowerCase()
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
       </div>
 
       {active && (
