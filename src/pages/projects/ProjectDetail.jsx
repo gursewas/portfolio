@@ -1,29 +1,76 @@
 import { useEffect, useRef, useState } from "react";
-import ProjectMedia from "./ProjectMedia";
 import ArrowIcon from "./ArrowIcon";
+import { detailCss } from "./detailStyles";
 
 const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const NEW_TAB = <span className="pd-visually-hidden"> (opens in a new tab)</span>;
 
-/* Small label on the left, prose on the right: one alignment for every block. */
-const Block = ({ label, children }) => (
-  <section className="pd-block">
-    <h3 className="pd-label">{label}</h3>
-    <div className="pd-prose">{children}</div>
+/* Label on the left, content on the right: one alignment for every section. */
+const Section = ({ label, children, id }) => (
+  <section className="pd-section" aria-labelledby={id}>
+    <h3 className="pd-label" id={id}>
+      {label}
+    </h3>
+    <div className="pd-body">{children}</div>
   </section>
 );
+
+/* Facts for the information row. Each project shows only what its source states. */
+function projectFacts(p) {
+  const list = (v) => (v?.length ? v.join(", ") : null);
+  return [
+    ["Agency", p.agency],
+    [p.roles.length > 1 ? "Roles" : "Role", list(p.roles)],
+    ["Duration", p.duration],
+    ["Status", p.status],
+    ["Phase", p.phase],
+    ["Value", p.value],
+    [p.consultants?.length > 1 ? "Consultants" : "Consultant", list(p.consultants)],
+    ["Software", list(p.software)],
+  ].filter(([, v]) => v);
+}
+
+/* An authentic drawing, map or photo. Click to enlarge; the credit links to its source. */
+function Figure({ fig, onOpen }) {
+  return (
+    <figure className="pd-fig" style={{ maxWidth: fig.width }}>
+      <button type="button" className="pd-fig-btn" onClick={(e) => onOpen(fig, e.currentTarget)} aria-label={`Enlarge: ${fig.alt}`}>
+        <img src={fig.src} width={fig.width} height={fig.height} alt={fig.alt} loading="lazy" decoding="async" />
+      </button>
+      <figcaption>
+        {fig.caption}{" "}
+        <span className="pd-credit">
+          Image:{" "}
+          <a href={fig.href} target="_blank" rel="noopener noreferrer">
+            {fig.credit}
+            {NEW_TAB}
+          </a>
+        </span>
+      </figcaption>
+    </figure>
+  );
+}
+
+const Figures = ({ items, onOpen }) =>
+  items?.length ? (
+    <div className={`pd-figs ${items.length > 1 ? "is-multi" : ""}`}>
+      {items.map((f) => (
+        <Figure key={f.src} fig={f} onOpen={onOpen} />
+      ))}
+    </div>
+  ) : null;
 
 export default function ProjectDetail({ project: p, list, onClose, onNavigate }) {
   const overlay = useRef(null);
   const backBtn = useRef(null);
+  const lightboxRef = useRef(null);
+  const figTrigger = useRef(null);
   const [closing, setClosing] = useState(false);
+  const [zoom, setZoom] = useState(null);
   const idx = list.indexOf(p);
   const prev = list[(idx - 1 + list.length) % list.length];
   const next = list[(idx + 1) % list.length];
-  const details = [
-    [p.roles.length > 1 ? "Roles" : "Role", p.roles.join(", ")],
-    ["Collaborators", p.collaborators?.join(", ")],
-    ["Software", p.software?.join(", ")],
-  ].filter(([, v]) => v);
+  const facts = projectFacts(p);
 
   // Lock page scroll and move focus into the dialog.
   useEffect(() => {
@@ -45,10 +92,27 @@ export default function ProjectDetail({ project: p, list, onClose, onNavigate })
     };
   }, [p]);
 
+  // Focus the enlarged image's close button when it opens.
+  useEffect(() => {
+    if (zoom) lightboxRef.current?.querySelector("button")?.focus();
+  }, [zoom]);
+
   const close = () => {
     if (reduceMotion()) return onClose();
     setClosing(true);
     setTimeout(onClose, 240);
+  };
+  const openZoom = (fig, trigger) => {
+    figTrigger.current = trigger;
+    setZoom(fig);
+  };
+  const closeZoom = () => {
+    setZoom(null);
+    figTrigger.current?.focus();
+  };
+  const go = (target) => {
+    setZoom(null);
+    onNavigate(target);
   };
 
   // Listen on the document: switching projects re-renders the content, which can drop focus to <body>.
@@ -56,21 +120,20 @@ export default function ProjectDetail({ project: p, list, onClose, onNavigate })
   const onKey = (e) => {
     if (e.key === "Escape") {
       e.preventDefault();
-      close();
-    } else if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-      onNavigate(e.key === "ArrowRight" ? next : prev);
+      if (zoom) closeZoom();
+      else close();
+    } else if ((e.key === "ArrowRight" || e.key === "ArrowLeft") && !zoom) {
+      go(e.key === "ArrowRight" ? next : prev);
     } else if (e.key === "Tab") {
-      if (!overlay.current.contains(document.activeElement)) {
-        e.preventDefault();
-        backBtn.current?.focus();
-        return;
-      }
-      const els = [...overlay.current.querySelectorAll("a[href], button:not([disabled])")].filter(
-        (el) => el.offsetParent !== null
-      );
+      const scope = zoom ? lightboxRef.current : overlay.current;
+      if (!scope) return;
+      const els = [...scope.querySelectorAll("a[href], button:not([disabled])")].filter((el) => el.offsetParent !== null);
       const first = els[0];
       const last = els[els.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
+      if (!scope.contains(document.activeElement)) {
+        e.preventDefault();
+        first?.focus();
+      } else if (e.shiftKey && document.activeElement === first) {
         e.preventDefault();
         last.focus();
       } else if (!e.shiftKey && document.activeElement === last) {
@@ -97,101 +160,138 @@ export default function ProjectDetail({ project: p, list, onClose, onNavigate })
       aria-labelledby="pd-title"
       tabIndex={-1}
     >
+      <style>{detailCss}</style>
       <div className="pd-bar">
         <button type="button" ref={backBtn} className="pd-back" onClick={close}>
           <ArrowIcon dir="left" />
-          <span>All projects</span>
+          <span>Portfolio</span>
         </button>
-        <div className="pd-bar-actions">
-          <button type="button" className="pd-icon" onClick={() => onNavigate(prev)} aria-label={`Previous project: ${prev.title}`}>
-            <ArrowIcon dir="left" />
-          </button>
-          <button type="button" className="pd-icon" onClick={() => onNavigate(next)} aria-label={`Next project: ${next.title}`}>
-            <ArrowIcon />
-          </button>
-        </div>
       </div>
 
-      <article className="pd-content" key={p.slug}>
-        {/* Introduction */}
-        <header className="pd-intro">
-          <h2 id="pd-title" className="pd-title">{p.title}</h2>
-          <p className="pd-tagline">{p.summary}</p>
-          <p className="pd-meta">{[p.location, p.discipline, p.status].filter(Boolean).join("  ·  ")}</p>
+      <article className="pd-content" key={p.slug} aria-hidden={zoom ? true : undefined}>
+        {/* 1. Header */}
+        <header className="pd-head">
+          <h2 id="pd-title" className="pd-title">
+            {p.title}
+          </h2>
+          <p className="pd-kicker">
+            {p.discipline}
+            <span aria-hidden="true"> · </span>
+            {p.location}
+          </p>
         </header>
-        <div className="pd-hero">
-          <ProjectMedia project={p} />
-        </div>
+        {p.photo && (
+          <div className="pd-hero">
+            <img src={p.photo.src} width={p.photo.width} height={p.photo.height} alt={p.photo.alt} />
+          </div>
+        )}
 
         <div className="pd-wrap">
-          <Block label="Overview">
+          {/* 2. Project information */}
+          <dl className="pd-facts">
+            {facts.map(([term, value]) => (
+              <div key={term}>
+                <dt>{term}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+
+          {/* 3. Overview */}
+          <Section label="Overview" id="pd-overview">
             <p className="pd-lead">{p.overview[0]}</p>
             {p.overview.slice(1).map((t) => (
               <p key={t}>{t}</p>
             ))}
-          </Block>
+          </Section>
 
-          {/* The overall project, then my part in it */}
-          <Block label="Project scope">
-            <ul className="pd-list pd-list-plain">
+          {/* 4. Engineering scope: the project as a whole */}
+          <Section label="Engineering scope" id="pd-scope">
+            <ul className={`pd-scope ${p.scope.length > 3 ? "is-cols" : ""}`}>
               {p.scope.map((s) => (
                 <li key={s}>{s}</li>
               ))}
             </ul>
-          </Block>
+          </Section>
+          <Figures items={p.figures} onOpen={openZoom} />
 
-          <Block label="My role">
-            <ul className="pd-list">
+          {/* 5. Roles & responsibilities: my own part in it */}
+          <Section label="Roles & responsibilities" id="pd-role">
+            <ul className="pd-roles">
               {p.contributions.map((c) => (
                 <li key={c.title}>
-                  <strong>{c.title}.</strong> {c.text}
+                  <h4>{c.title}</h4>
+                  <p>{c.text}</p>
                 </li>
               ))}
             </ul>
-          </Block>
+          </Section>
 
-          {p.notes?.map((n) => (
-            <Block key={n.label} label={n.label}>
-              <p>{n.text}</p>
-            </Block>
+          {p.notes?.map((n, i) => (
+            <div key={n.label}>
+              <Section label={n.label} id={`pd-note-${i}`}>
+                <p>{n.text}</p>
+              </Section>
+              {n.figure && <Figures items={[n.figure]} onOpen={openZoom} />}
+            </div>
           ))}
 
-          <Block label="Details">
-            <dl className="pd-scope">
-              {details.map(([term, value]) => (
-                <div key={term}>
-                  <dt>{term}</dt>
-                  <dd>{value}</dd>
-                </div>
-              ))}
-            </dl>
-          </Block>
-
-          {p.sources && (
-            <Block label="Sources">
-              <ul className="pd-sources">
-                {p.sources.map((src) => (
-                  <li key={src.href}>
-                    <a href={src.href} target="_blank" rel="noopener noreferrer">
-                      {src.label}
-                      <span className="pd-visually-hidden"> (opens in a new tab)</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </Block>
+          {/* 6. Gallery: authentic project photos only */}
+          {p.gallery?.length > 0 && (
+            <section className="pd-gallery" aria-labelledby="pd-gallery">
+              <h3 className="pd-label" id="pd-gallery">
+                Gallery
+              </h3>
+              <Figures items={p.gallery} onOpen={openZoom} />
+            </section>
           )}
 
-          {!p.image && <p className="pd-disclaimer">Linework images are illustrative and do not depict project plans.</p>}
+          {p.sources && (
+            <p className="pd-sources">
+              <span>Sources</span>
+              {p.sources.map((src) => (
+                <a key={src.href} href={src.href} target="_blank" rel="noopener noreferrer">
+                  {src.label}
+                  {NEW_TAB}
+                </a>
+              ))}
+            </p>
+          )}
 
-          <button type="button" className="pd-next" onClick={() => onNavigate(next)}>
-            <span className="pd-next-label">Next project</span>
-            <span className="pd-next-title">
-              {next.title} <ArrowIcon size={22} />
-            </span>
-          </button>
+          {/* 7. Project navigation */}
+          <nav className="pd-nav" aria-label="Projects">
+            <button type="button" className="pd-nav-link" onClick={() => go(prev)}>
+              <span className="pd-nav-dir">
+                <ArrowIcon dir="left" size={14} /> Previous
+              </span>
+              <span className="pd-nav-title">{prev.title}</span>
+            </button>
+            <button type="button" className="pd-nav-link is-next" onClick={() => go(next)}>
+              <span className="pd-nav-dir">
+                Next <ArrowIcon size={14} />
+              </span>
+              <span className="pd-nav-title">{next.title}</span>
+            </button>
+            <button type="button" className="pd-nav-all" onClick={close}>
+              All projects
+            </button>
+          </nav>
         </div>
       </article>
+
+      {zoom && (
+        <div ref={lightboxRef} className="pd-zoom" role="dialog" aria-modal="true" aria-label={zoom.caption} onClick={closeZoom}>
+          <button type="button" className="pd-zoom-close" onClick={closeZoom}>
+            Close
+          </button>
+          <figure onClick={(e) => e.stopPropagation()}>
+            <img src={zoom.src} width={zoom.width} height={zoom.height} alt={zoom.alt} />
+            <figcaption>
+              {zoom.caption} <span className="pd-credit">Image: {zoom.credit}</span>
+            </figcaption>
+          </figure>
+        </div>
+      )}
     </div>
   );
 }

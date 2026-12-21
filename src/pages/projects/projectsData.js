@@ -11,7 +11,11 @@
  *   scope         the overall project's engineering scope
  *   contributions my own role, as { title, text } items
  *   notes         optional extra sections, as { label, text }
- *   roles, collaborators, software, status   the detail page's "Details" list
+ *   agency, roles, consultants, software, status, duration, phase, value
+ *                 the project page's information row (shown only when present)
+ *   figures       authentic drawings/maps for the scope section, as
+ *                 { src, width, height, alt, caption, credit, href }
+ *   gallery       authentic project photos (same shape); omit when none exist
  *   sources       public references
  *   hero          illustrative linework from drawings.jsx, used on the project page.
  *                 Give a project `image: { src, alt }` to show a photo there instead.
@@ -30,6 +34,7 @@ export const PROJECTS = [
     summary:
       "Traffic-calming improvements along an S-curve to reduce collision risk and improve pedestrian and bicycle access.",
     location: "Roseville, CA",
+    agency: "City of Roseville",
     hero: { kind: "street", seed: 21 },
     cardImage: {
       file: "atlantic-vernon",
@@ -67,7 +72,28 @@ export const PROJECTS = [
       },
     ],
     roles: ["Design and consultant coordination"],
-    collaborators: ["Bennett Engineering"],
+    consultants: ["Bennett Engineering"],
+    value: "$1M construction estimate",
+    figures: [
+      {
+        src: "/projects/docs/atlantic-vernon-plan.webp",
+        width: 1109,
+        height: 620,
+        alt: "Project plan over an aerial photo of the Atlantic/Vernon S-curve between Lincoln and Yosemite streets, with a legend for bike lane median, landscaped median, crosswalks and the Folsom access lane",
+        caption: "Project plan: bike lane median, landscaped medians, crosswalks and the Folsom access lane along the S-curve.",
+        credit: "City of Roseville",
+        href: "https://www.roseville.ca.gov/public_works/current_projects/atlantic_vernon_street_traffic_improvements.php",
+      },
+      {
+        src: "/projects/docs/atlantic-vernon-area-map.webp",
+        width: 1200,
+        height: 654,
+        alt: "Map of the project area along Atlantic and Vernon streets, with Jefferson, Folsom and Walnut intersections highlighted",
+        caption: "Project area along the Vernon/Atlantic S-curve between Lincoln and Yosemite streets.",
+        credit: "City of Roseville",
+        href: "https://www.roseville.ca.gov/public_works/current_projects/atlantic_vernon_street_traffic_improvements.php",
+      },
+    ],
     sources: [
       {
         label: "City project page",
@@ -83,6 +109,7 @@ export const PROJECTS = [
     summary:
       "A citywide program to structurally rehabilitate City-owned soundwalls and develop aesthetic improvement designs.",
     location: "Roseville, CA",
+    agency: "City of Roseville",
     hero: { kind: "site", seed: 22 },
     cardImage: {
       file: "soundwall",
@@ -119,7 +146,18 @@ export const PROJECTS = [
       },
     ],
     roles: ["Design engineer", "Project engineer"],
-    collaborators: ["Mark Thomas", "City structural engineer"],
+    consultants: ["Mark Thomas"],
+    figures: [
+      {
+        src: "/projects/docs/soundwall-map.webp",
+        width: 800,
+        height: 530,
+        alt: "Citywide map of Roseville sound walls, color-coded as City of Roseville CFD/LLD maintained, City of Roseville, or private",
+        caption: "Roseville sound walls by maintenance responsibility: City CFD/LLD maintained, City-owned and private (2026).",
+        credit: "City of Roseville",
+        href: "https://www.roseville.ca.gov/public_works/street_maintenance/sound_walls_sidewalks.php",
+      },
+    ],
     software: ["GIS"],
     status: "In design",
     sources: [
@@ -136,6 +174,7 @@ export const PROJECTS = [
     discipline: "Water Resources",
     summary: "Creek bank repair to address erosion and improve bank stability along Cirby Creek.",
     location: "Roseville, CA",
+    agency: "City of Roseville",
     hero: { kind: "floodplain", seed: 23 },
     cardImage: {
       file: "cirby-creek",
@@ -179,6 +218,7 @@ export const PROJECTS = [
     summary:
       "Accessibility upgrades throughout Royer Park to meet ADA requirements and improve pedestrian access and connectivity.",
     location: "Roseville, CA",
+    agency: "City of Roseville",
     hero: { kind: "park", seed: 24 },
     cardImage: {
       file: "royer-park",
@@ -220,6 +260,7 @@ export const PROJECTS = [
     summary:
       "Drainage infrastructure and street grading improvements to improve runoff conveyance and roadway drainage and reduce localized flooding.",
     location: "Roseville, CA",
+    agency: "City of Roseville",
     hero: { kind: "utility", seed: 25 },
     cardImage: {
       file: "drainage",
@@ -257,7 +298,7 @@ export const PROJECTS = [
     ],
     roles: ["Project manager"],
     software: ["Civil 3D"],
-    status: "2021–2023",
+    duration: "2021–2023",
   },
   {
     slug: "blue-oaks-boulevard-widening",
@@ -265,6 +306,7 @@ export const PROJECTS = [
     discipline: "Transportation",
     summary: "Phase 1 rehabilitated and resurfaced the roadway to prepare the corridor for future widening.",
     location: "Roseville, CA",
+    agency: "City of Roseville",
     hero: { kind: "grading", seed: 26 },
     cardImage: {
       file: "blue-oaks",
@@ -303,11 +345,20 @@ export const PROJECTS = [
       {
         label: "Future phase",
         text: "Phase 2 plans an additional westbound travel lane and a parallel bridge span over Industrial Avenue and the railroad corridor. The City’s estimated $30 million budget relates to the broader widening program, not Phase 1 alone.",
+        figure: {
+          src: "/projects/docs/blue-oaks-bridge-section.webp",
+          width: 800,
+          height: 318,
+          alt: "Typical section of the proposed parallel bridges, with lane, bike lane, multi-use path and sidewalk widths",
+          caption: "Bridge typical section published with the design consultant announcement for the widening program.",
+          credit: "Mark Thomas",
+          href: "https://www.markthomas.com/news-updates/mark-thomas-selected-for-blue-oaks-boulevard-roadway-bridge-widening-project-in-roseville/",
+        },
       },
     ],
     roles: ["Design engineer", "Project engineer", "Resident engineer"],
     software: ["Civil 3D"],
-    status: "Phase 1",
+    phase: "Phase 1",
     sources: [
       {
         label: "City widening project page",
