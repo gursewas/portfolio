@@ -60,25 +60,6 @@ export const css = `
 .pg-card:hover .dw-plate, .pg-card:hover .pg-photo,
 .pg-card:focus-visible .dw-plate, .pg-card:focus-visible .pg-photo { transform: scale(1.03); opacity: 1; }
 .pg-card:focus-visible .pg-card-media { outline: 1px solid #fff; outline-offset: 6px; }
-.pg-credits {
-  margin-top: 120px;
-  max-width: 60em;
-  font-size: 12px;
-  line-height: 1.7;
-  color: rgba(255,255,255,0.4);
-}
-.pg-credits h2 {
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 10px;
-}
-.pg-credits p { margin-bottom: 8px; }
-.pg-credits ul { list-style: none; }
-.pg-credits a { color: rgba(255,255,255,0.6); text-decoration: underline; text-underline-offset: 2px; }
-.pg-credits a:hover { color: #fff; }
 .pg-card-body { padding-top: 22px; max-width: 34em; }
 .pg-card-title {
   font-size: 19px;
@@ -337,7 +318,6 @@ export const css = `
   .pg-inner { padding: 72px 20px 112px; }
   .pg-head { margin-bottom: 48px; }
   .pg-lead { font-size: 16px; }
-  .pg-credits { margin-top: 80px; }
   .pg-grid { grid-template-columns: minmax(0, 1fr); gap: 56px; }
   .pg-card-body { padding-top: 18px; }
   .pd-bar { padding: 0 20px; height: 56px; }
