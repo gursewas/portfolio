@@ -14,9 +14,8 @@
  *   agency, roles, consultants, software, status, duration, phase, value
  *                 the project page's information row (shown only when present)
  *   figures       authentic drawings/maps for the scope section, as
- *                 { src, width, height, alt, caption, credit, href }
+ *                 { src, width, height, alt, caption, credit }
  *   gallery       authentic project photos (same shape); omit when none exist
- *   sources       public project links (optional)
  *   hero          illustrative linework from drawings.jsx, used on the project page.
  *                 Give a project `image: { src, alt }` to show a photo there instead.
  *   cardImage     the Portfolio grid photo, in public/projects/<file>-{640,1200}.webp.
@@ -80,7 +79,6 @@ export const PROJECTS = [
         alt: "Project plan over an aerial photo of the Atlantic/Vernon S-curve between Lincoln and Yosemite streets, with a legend for bike lane median, landscaped median, crosswalks and the Folsom access lane",
         caption: "Project plan: bike lane median, landscaped medians, crosswalks and the Folsom access lane.",
         credit: "City of Roseville",
-        href: "https://www.roseville.ca.gov/public_works/current_projects/atlantic_vernon_street_traffic_improvements.php",
       },
       {
         src: "/projects/docs/atlantic-vernon-area-map.webp",
@@ -89,13 +87,6 @@ export const PROJECTS = [
         alt: "Map of the project area along Atlantic and Vernon streets, with Jefferson, Folsom and Walnut intersections highlighted",
         caption: "Project limits, Lincoln Street to Yosemite Street.",
         credit: "City of Roseville",
-        href: "https://www.roseville.ca.gov/public_works/current_projects/atlantic_vernon_street_traffic_improvements.php",
-      },
-    ],
-    sources: [
-      {
-        label: "Project page",
-        href: "https://www.roseville.ca.gov/public_works/current_projects/atlantic_vernon_street_traffic_improvements.php",
       },
     ],
   },
@@ -151,21 +142,10 @@ export const PROJECTS = [
         alt: "Citywide map of Roseville sound walls, color-coded as City of Roseville CFD/LLD maintained, City of Roseville, or private",
         caption: "Citywide soundwall inventory by maintenance responsibility: CFD/LLD maintained, City-owned and private (2026).",
         credit: "City of Roseville",
-        href: "https://www.roseville.ca.gov/public_works/street_maintenance/sound_walls_sidewalks.php",
       },
     ],
     software: ["GIS"],
     status: "In design",
-    sources: [
-      {
-        label: "Soundwall map",
-        href: "https://www.roseville.ca.gov/public_works/street_maintenance/sound_walls_sidewalks.php",
-      },
-      {
-        label: "GIS soundwall layer",
-        href: "https://ags.roseville.ca.us/arcgis/rest/services/PublicServices/AccessRestrictionInfrastructure/FeatureServer/0",
-      },
-    ],
   },
   {
     slug: "cirby-creek-bank-repair",
@@ -342,18 +322,11 @@ export const PROJECTS = [
           alt: "Typical section of the proposed parallel bridges, with lane, bike lane, multi-use path and sidewalk widths",
           caption: "Proposed bridge typical section for the widening program.",
           credit: "Mark Thomas",
-          href: "https://www.markthomas.com/news-updates/mark-thomas-selected-for-blue-oaks-boulevard-roadway-bridge-widening-project-in-roseville/",
         },
       },
     ],
     roles: ["Design engineer", "Project engineer", "Resident engineer"],
     software: ["Civil 3D"],
     phase: "Phase 1",
-    sources: [
-      {
-        label: "Project page",
-        href: "https://www.roseville.ca.gov/public_works/current_projects/blue_oaks_boulevard_roadway_bridge_widening.php",
-      },
-    ],
   },
 ];
