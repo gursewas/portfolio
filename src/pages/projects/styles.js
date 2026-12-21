@@ -20,13 +20,11 @@ export const css = `
 }
 
 /* ===== HEADER =====
-   Two columns on the card grid's own tracks: the title holds the left
-   column, the description sits in the right one, bottom-aligned. */
+   Centred title over a description that spans the grid's full width. */
 .pg-head {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap: 40px;
-  align-items: end;
+  row-gap: 28px;
+  text-align: center;
   padding-bottom: 44px;
   margin-bottom: 56px;
   border-bottom: 1px solid rgba(255,255,255,0.14);
@@ -38,7 +36,6 @@ export const css = `
   line-height: 0.95;
 }
 .pg-lead {
-  max-width: 34em;
   font-size: 17px;
   line-height: 1.6;
   color: rgba(255,255,255,0.78);
@@ -128,10 +125,6 @@ export const css = `
 .dw-card .dw-d, .dw-card .dw-fade { transition: none; }
 
 /* ===== RESPONSIVE ===== */
-@media (max-width: 1180px) {
-  .pg-head { grid-template-columns: minmax(0, 1fr); row-gap: 24px; }
-  .pg-lead { max-width: 32em; }
-}
 @media (max-width: 700px) {
   .pg-inner { padding: 48px 20px 112px; }
   .pg-head { row-gap: 18px; padding-bottom: 32px; margin-bottom: 40px; }
