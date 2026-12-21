@@ -208,7 +208,7 @@ export default function ProjectDetail({ project: p, list, onClose, onNavigate })
             </dl>
             {p.sources && (
               <div className="pd-sources">
-                <h3>Sources</h3>
+                <h3>Project links</h3>
                 <ul>
                   {p.sources.map((src) => (
                     <li key={src.href}>
