@@ -223,14 +223,13 @@ export const PROJECTS = [
     hero: { kind: "utility", seed: 25 },
     cardImage: {
       file: "drainage",
-      alt: "Curb inlet and storm drain grate at a street gutter",
+      alt: "Crew lowering a concrete storm drain pipe into a trench beside a line of installed pipe",
       kind: "representative",
       credit: {
-        title: "Storm drain, South Six Street at East Santa Clara Street",
-        author: "Mxn",
-        license: "CC BY-SA 4.0",
-        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
-        source: "https://commons.wikimedia.org/wiki/File:Storm_drain,_South_Six_Street_at_East_Santa_Clara_Street,_San_Jose,_California.jpg",
+        title: "A new drainage line in south Sacramento",
+        author: "U.S. Army Corps of Engineers, Sacramento District (Todd Plain)",
+        license: "Public domain",
+        source: "https://commons.wikimedia.org/wiki/File:A_new_drainage_line_in_south_Sacramento_(6997140996).jpg",
       },
     },
     overview: [
