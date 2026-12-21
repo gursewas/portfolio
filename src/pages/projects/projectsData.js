@@ -18,7 +18,7 @@
  *   gallery       authentic project photos (same shape); omit when none exist
  *   hero          illustrative linework from drawings.jsx, used on the project page.
  *                 Give a project `image: { src, alt }` to show a photo there instead.
- *   cardImage     the Portfolio grid photo, in public/projects/<file>-{640,1200}.webp.
+ *   cardImage     the Portfolio grid photo (4:3), in public/projects/<file>-{640,1200}.webp.
  *                 kind "location": the project's street, not the project itself.
  *                 kind "representative": similar infrastructure elsewhere.
  *                 None of these shows the project. `credit` holds the attribution
