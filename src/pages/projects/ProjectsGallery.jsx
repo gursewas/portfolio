@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { PROJECTS } from "./projectsData";
-import { Plate } from "./drawings";
+import ProjectMedia from "./ProjectMedia";
 import ProjectDetail from "./ProjectDetail";
 import { css } from "./styles";
 
@@ -16,12 +16,12 @@ function Card({ p, onOpen }) {
   return (
     <a href={`/projects/${p.slug}`} className="pg-card" onClick={openHandler(onOpen, p)}>
       <div className="pg-card-media">
-        <Plate {...p.hero} label={p.title} mode="card" />
+        <ProjectMedia project={p} />
       </div>
       <div className="pg-card-body">
         <h2 className="pg-card-title">{p.title}</h2>
         <p className="pg-card-disc">{p.discipline}</p>
-        <p className="pg-card-desc">{p.tagline}</p>
+        <p className="pg-card-desc">{p.summary}</p>
       </div>
     </a>
   );
@@ -64,8 +64,8 @@ export default function ProjectsGallery() {
         <header className="pg-head">
           <h1 className="pg-title">Portfolio</h1>
           <p className="pg-lead">
-            Concept studies in land development, stormwater, water resources and resilient public space. These are
-            sample projects created to illustrate approach, not completed professional work.
+            Selected public works projects in Roseville, California, spanning transportation, stormwater, water
+            resources and site civil design, from design and consultant coordination through construction management.
           </p>
         </header>
 
