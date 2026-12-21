@@ -21,7 +21,7 @@ function CardPhoto({ img }) {
       srcSet={`${src(640)} 640w, ${src(1200)} 1200w`}
       sizes="(max-width: 700px) 100vw, 600px"
       width="1200"
-      height="750"
+      height="900"
       alt={img.alt}
       loading="lazy"
       decoding="async"
@@ -38,7 +38,6 @@ function Card({ p, onOpen }) {
       <div className="pg-card-body">
         <h2 className="pg-card-title">{p.title}</h2>
         <p className="pg-card-disc">{p.discipline}</p>
-        <p className="pg-card-desc">{p.summary}</p>
       </div>
     </a>
   );
