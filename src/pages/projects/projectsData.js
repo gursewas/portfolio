@@ -92,7 +92,7 @@ export const PROJECTS = [
   },
   {
     slug: "soundwall-rehabilitation-beautification",
-    title: "Soundwall Rehabilitation and Beautification Project",
+    title: "Soundwall Rehabilitation and Beautification",
     discipline: "Infrastructure Rehabilitation",
     summary:
       "Structural rehabilitation and aesthetic improvements for City-owned soundwalls citywide.",
@@ -149,7 +149,7 @@ export const PROJECTS = [
   },
   {
     slug: "cirby-creek-bank-repair",
-    title: "Cirby Creek Bank Repair Project",
+    title: "Cirby Creek Bank Repair",
     discipline: "Water Resources",
     summary: "Bank repair to address erosion and stabilize the channel bank along Cirby Creek.",
     location: "Roseville, CA",
@@ -184,7 +184,7 @@ export const PROJECTS = [
   },
   {
     slug: "royer-park-ada-improvements",
-    title: "Royer Park ADA Improvement Project",
+    title: "Royer Park ADA Improvement",
     discipline: "Site Civil",
     summary:
       "ADA upgrades to curb ramps, walkways and pedestrian routes throughout Royer Park.",
@@ -226,7 +226,7 @@ export const PROJECTS = [
   },
   {
     slug: "roseville-drainage-improvements",
-    title: "Roseville Drainage Improvement Project",
+    title: "Roseville Drainage Improvement",
     discipline: "Stormwater",
     summary:
       "Drainage infrastructure and street grading improvements to improve runoff conveyance and roadway drainage and reduce localized flooding.",
