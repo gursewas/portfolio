@@ -5,13 +5,13 @@ import { detailCss } from "./detailStyles";
 const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const NEW_TAB = <span className="pd-visually-hidden"> (opens in a new tab)</span>;
 
-/* Label on the left, content on the right: one alignment for every section. */
+/* A section of the main column: a quiet heading above editorial text. */
 const Section = ({ label, children, id }) => (
   <section className="pd-section" aria-labelledby={id}>
-    <h3 className="pd-label" id={id}>
+    <h3 className="pd-h" id={id}>
       {label}
     </h3>
-    <div className="pd-body">{children}</div>
+    {children}
   </section>
 );
 
@@ -33,13 +33,14 @@ function projectFacts(p) {
 /* An authentic drawing, map or photo. Click to enlarge; the credit links to its source. */
 function Figure({ fig, onOpen }) {
   return (
-    <figure className="pd-fig" style={{ maxWidth: fig.width }}>
+    <figure className="pd-fig">
       <button type="button" className="pd-fig-btn" onClick={(e) => onOpen(fig, e.currentTarget)} aria-label={`Enlarge: ${fig.alt}`}>
         <img src={fig.src} width={fig.width} height={fig.height} alt={fig.alt} loading="lazy" decoding="async" />
       </button>
       <figcaption>
-        {fig.caption}{" "}
+        {fig.caption}
         <span className="pd-credit">
+          {" "}
           Image:{" "}
           <a href={fig.href} target="_blank" rel="noopener noreferrer">
             {fig.credit}
@@ -162,23 +163,31 @@ export default function ProjectDetail({ project: p, list, onClose, onNavigate })
     >
       <style>{detailCss}</style>
       <div className="pd-bar">
-        <button type="button" ref={backBtn} className="pd-back" onClick={close}>
-          <ArrowIcon dir="left" />
+        <button type="button" ref={backBtn} className="pd-textbtn" onClick={close}>
+          <ArrowIcon dir="left" size={14} />
           <span>Portfolio</span>
         </button>
+        <div className="pd-bar-nav">
+          <button type="button" className="pd-textbtn" onClick={() => go(prev)} aria-label={`Previous project: ${prev.title}`}>
+            Previous
+          </button>
+          <button type="button" className="pd-textbtn" onClick={() => go(next)} aria-label={`Next project: ${next.title}`}>
+            Next
+          </button>
+        </div>
       </div>
 
       <article className="pd-content" key={p.slug} aria-hidden={zoom ? true : undefined}>
-        {/* 1. Header */}
+        {/* Header */}
         <header className="pd-head">
-          <h2 id="pd-title" className="pd-title">
-            {p.title}
-          </h2>
           <p className="pd-kicker">
             {p.discipline}
             <span aria-hidden="true"> · </span>
             {p.location}
           </p>
+          <h2 id="pd-title" className="pd-title">
+            {p.title}
+          </h2>
         </header>
         {p.photo && (
           <div className="pd-hero">
@@ -186,96 +195,98 @@ export default function ProjectDetail({ project: p, list, onClose, onNavigate })
           </div>
         )}
 
-        <div className="pd-wrap">
-          {/* 2. Project information */}
-          <dl className="pd-facts">
-            {facts.map(([term, value]) => (
-              <div key={term}>
-                <dt>{term}</dt>
-                <dd>{value}</dd>
+        <div className="pd-layout">
+          {/* Project information: labels and values beside the text */}
+          <aside className="pd-aside" aria-label="Project information">
+            <dl className="pd-facts">
+              {facts.map(([term, value]) => (
+                <div key={term}>
+                  <dt>{term}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+            {p.sources && (
+              <div className="pd-sources">
+                <h3>Sources</h3>
+                <ul>
+                  {p.sources.map((src) => (
+                    <li key={src.href}>
+                      <a href={src.href} target="_blank" rel="noopener noreferrer">
+                        {src.label}
+                        {NEW_TAB}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </aside>
+
+          <div className="pd-main">
+            <section className="pd-overview" aria-label="Overview">
+              <p className="pd-lead">{p.overview[0]}</p>
+              {p.overview.slice(1).map((t) => (
+                <p key={t}>{t}</p>
+              ))}
+            </section>
+
+            {/* The project as a whole */}
+            <Section label="Engineering scope" id="pd-scope">
+              <ul className={`pd-scope ${p.scope.length > 3 ? "is-cols" : ""}`}>
+                {p.scope.map((s) => (
+                  <li key={s}>{s}</li>
+                ))}
+              </ul>
+            </Section>
+            <Figures items={p.figures} onOpen={openZoom} />
+
+            {/* My own part in it */}
+            <Section label="Roles and responsibilities" id="pd-role">
+              <div className="pd-roles">
+                {p.contributions.map((c) => (
+                  <div key={c.title} className="pd-role">
+                    <h4>{c.title}</h4>
+                    <p>{c.text}</p>
+                  </div>
+                ))}
+              </div>
+            </Section>
+
+            {p.notes?.map((n, i) => (
+              <div key={n.label}>
+                <Section label={n.label} id={`pd-note-${i}`}>
+                  <p>{n.text}</p>
+                </Section>
+                {n.figure && <Figures items={[n.figure]} onOpen={openZoom} />}
               </div>
             ))}
-          </dl>
 
-          {/* 3. Overview */}
-          <Section label="Overview" id="pd-overview">
-            <p className="pd-lead">{p.overview[0]}</p>
-            {p.overview.slice(1).map((t) => (
-              <p key={t}>{t}</p>
-            ))}
-          </Section>
-
-          {/* 4. Engineering scope: the project as a whole */}
-          <Section label="Engineering scope" id="pd-scope">
-            <ul className={`pd-scope ${p.scope.length > 3 ? "is-cols" : ""}`}>
-              {p.scope.map((s) => (
-                <li key={s}>{s}</li>
-              ))}
-            </ul>
-          </Section>
-          <Figures items={p.figures} onOpen={openZoom} />
-
-          {/* 5. Roles & responsibilities: my own part in it */}
-          <Section label="Roles & responsibilities" id="pd-role">
-            <ul className="pd-roles">
-              {p.contributions.map((c) => (
-                <li key={c.title}>
-                  <h4>{c.title}</h4>
-                  <p>{c.text}</p>
-                </li>
-              ))}
-            </ul>
-          </Section>
-
-          {p.notes?.map((n, i) => (
-            <div key={n.label}>
-              <Section label={n.label} id={`pd-note-${i}`}>
-                <p>{n.text}</p>
+            {/* Authentic project photos only */}
+            {p.gallery?.length > 0 && (
+              <Section label="Gallery" id="pd-gallery">
+                <Figures items={p.gallery} onOpen={openZoom} />
               </Section>
-              {n.figure && <Figures items={[n.figure]} onOpen={openZoom} />}
-            </div>
-          ))}
+            )}
+          </div>
+        </div>
 
-          {/* 6. Gallery: authentic project photos only */}
-          {p.gallery?.length > 0 && (
-            <section className="pd-gallery" aria-labelledby="pd-gallery">
-              <h3 className="pd-label" id="pd-gallery">
-                Gallery
-              </h3>
-              <Figures items={p.gallery} onOpen={openZoom} />
-            </section>
-          )}
-
-          {p.sources && (
-            <p className="pd-sources">
-              <span>Sources</span>
-              {p.sources.map((src) => (
-                <a key={src.href} href={src.href} target="_blank" rel="noopener noreferrer">
-                  {src.label}
-                  {NEW_TAB}
-                </a>
-              ))}
-            </p>
-          )}
-
-          {/* 7. Project navigation */}
-          <nav className="pd-nav" aria-label="Projects">
-            <button type="button" className="pd-nav-link" onClick={() => go(prev)}>
-              <span className="pd-nav-dir">
-                <ArrowIcon dir="left" size={14} /> Previous
-              </span>
-              <span className="pd-nav-title">{prev.title}</span>
-            </button>
-            <button type="button" className="pd-nav-link is-next" onClick={() => go(next)}>
-              <span className="pd-nav-dir">
-                Next <ArrowIcon size={14} />
-              </span>
-              <span className="pd-nav-title">{next.title}</span>
-            </button>
-            <button type="button" className="pd-nav-all" onClick={close}>
-              All projects
-            </button>
-          </nav>
+        {/* Previous / next */}
+        <nav className="pd-nav" aria-label="Projects">
+          <button type="button" className="pd-nav-link" onClick={() => go(prev)}>
+            <span className="pd-nav-dir">Previous project</span>
+            <span className="pd-nav-title">{prev.title}</span>
+          </button>
+          <button type="button" className="pd-nav-link is-next" onClick={() => go(next)}>
+            <span className="pd-nav-dir">Next project</span>
+            <span className="pd-nav-title">{next.title}</span>
+          </button>
+        </nav>
+        <div className="pd-foot">
+          <button type="button" className="pd-textbtn" onClick={close}>
+            <ArrowIcon dir="left" size={14} />
+            <span>All projects</span>
+          </button>
         </div>
       </article>
 
