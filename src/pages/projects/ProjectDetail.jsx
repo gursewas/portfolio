@@ -19,6 +19,7 @@ function projectFacts(p) {
   const list = (v) => (v?.length ? v.join(", ") : null);
   return [
     ["Agency", p.agency],
+    ["Firm", p.firm],
     [p.roles.length > 1 ? "Roles" : "Role", list(p.roles)],
     ["Duration", p.duration],
     ["Status", p.status],
@@ -208,6 +209,21 @@ export default function ProjectDetail({ project: p, list, onClose, onNavigate })
               ))}
             </section>
 
+            {/* Sub-projects, when the work spans several */}
+            {p.components?.length > 0 && (
+              <Section label="Capital projects" id="pd-components">
+                <div className="pd-roles">
+                  {p.components.map((c) => (
+                    <div key={c.title} className="pd-role">
+                      <h4>{c.title}</h4>
+                      <p>{c.text}</p>
+                      {c.figure && <Figures items={[c.figure]} onOpen={openZoom} />}
+                    </div>
+                  ))}
+                </div>
+              </Section>
+            )}
+
             {/* The project as a whole */}
             <Section label="Engineering scope" id="pd-scope">
               <ul className={`pd-scope ${p.scope.length > 3 ? "is-cols" : ""}`}>
@@ -238,6 +254,18 @@ export default function ProjectDetail({ project: p, list, onClose, onNavigate })
                 {n.figure && <Figures items={[n.figure]} onOpen={openZoom} />}
               </div>
             ))}
+
+            {p.expertise?.length > 0 && (
+              <Section label="Technical expertise" id="pd-expertise">
+                <div className="pd-tags-wrap">
+                  <ul className="pd-tags">
+                    {p.expertise.map((t) => (
+                      <li key={t}>{t}</li>
+                    ))}
+                  </ul>
+                </div>
+              </Section>
+            )}
 
             {/* Authentic project photos only */}
             {p.gallery?.length > 0 && (
