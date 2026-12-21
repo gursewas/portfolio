@@ -339,7 +339,7 @@ function App({ page = "home" }) {
         }
         .intro-tagline {
           font-family: 'IBM Plex Mono', monospace;
-          font-size: 13px;
+          font-size: 15px;
           letter-spacing: 0.1em;
           color: rgba(255,255,255,0.5);
           text-transform: uppercase;
@@ -882,12 +882,19 @@ function App({ page = "home" }) {
           .contact-link-phone .contact-link-arrow { display: inline; }
         }
 
+        /* Tagline: two lines once a single line no longer fits */
+        @media (max-width: 720px) {
+          .intro-tagline { line-height: 1.8; }
+          .intro-tagline-a { display: block; }
+          .intro-tagline-sep { display: none; }
+        }
+
         /* === MOBILE (iPhone 12 Pro: 390×844) === */
         @media (max-width: 480px) {
 
           /* HERO — reduce height so it doesn't dominate the viewport */
           .intro-section { height: 360px; }
-          .intro-tagline { font-size: 11px; letter-spacing: 0.06em; }
+          .intro-tagline { font-size: 12px; letter-spacing: 0.06em; }
 
           /* EXPERIENCE — tighten padding, allow taller expanded bodies */
           .experience-section { padding: 56px 16px; }
@@ -1091,7 +1098,11 @@ function App({ page = "home" }) {
 
         <div className="intro-content">
           <h1 className="intro-name">Gursewak Singh</h1>
-          <div className="intro-tagline">Licensed Civil Engineer · AI Development</div>
+          <div className="intro-tagline">
+            <span className="intro-tagline-a">Licensed Civil Engineer</span>
+            <span className="intro-tagline-sep"> · </span>
+            <span>AI Development · Creative Programmer</span>
+          </div>
         </div>
         <div className="intro-line" />
       </section>
