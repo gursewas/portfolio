@@ -1091,7 +1091,7 @@ function App({ page = "home" }) {
 
         <div className="intro-content">
           <h1 className="intro-name">Gursewak Singh</h1>
-          <div className="intro-tagline">Structural Engineer · Developer</div>
+          <div className="intro-tagline">Licensed Civil Engineer · Developer</div>
         </div>
         <div className="intro-line" />
       </section>
