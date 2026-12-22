@@ -660,12 +660,12 @@ function App({ page = "home" }) {
           margin: 0 auto;
           padding: 0 48px;
           display: flex;
-          align-items: flex-start;
-          gap: 64px;
+          align-items: center;
+          gap: 56px;
         }
         .about-image-wrap {
           flex-shrink: 0;
-          width: 280px;
+          width: min(330px, 30vw);
           background: #1a1a1a;
           border-radius: 16px;
           overflow: hidden;
@@ -732,6 +732,7 @@ function App({ page = "home" }) {
         @media (max-width: 768px) {
           .about-inner {
             flex-direction: column; padding: 0 24px;
+            align-items: flex-start;
             gap: 40px;
           }
           .about-image-wrap { width: 100%; }
