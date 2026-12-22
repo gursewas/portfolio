@@ -51,7 +51,7 @@ export const PROJECTS = [
       },
     },
     overview: [
-      "A new passenger rail station within the Union Pacific Railroad corridor, part of the ACE Valley Rail Expansion Program: a 975-foot platform, about one mile of track improvements, pedestrian access and the civil infrastructure that supports them.",
+      "A new passenger rail station located within the City of Ripon: a 975-foot platform, about one mile of track improvements, pedestrian access and the civil infrastructure that supports them.",
       "The design had to integrate the new railroad infrastructure with adjacent industrial properties, the existing roadway network, at-grade crossings and stormwater systems.",
     ],
     scope: [
