@@ -226,8 +226,8 @@ export const PROJECTS = [
       },
     },
     overview: [
-      "Multidisciplinary civil improvements along about one mile of Oakland’s waterfront, connecting West Oakland, Jack London Square and the Port of Oakland.",
-      "The project covers roadway improvements, eight at-grade railroad crossings, pedestrian accessibility upgrades, multimodal facilities, stormwater management and an alternative overweight truck route, all within a constrained urban corridor beside an active railroad.",
+      "The Embarcadero West Rail Safety and Access Improvements project takes a Complete Streets approach to approximately one mile of Oakland’s waterfront, enhancing connectivity between West Oakland, Jack London Square, and the Port of Oakland while supporting economic development and revitalization along the Jack London Square waterfront.",
+      "The project integrates roadway design, improvements to eight at-grade railroad crossings, pedestrian accessibility, multimodal facilities, stormwater design, and an alternative overweight truck route. These improvements balance pedestrian and bicycle mobility, industrial access, and active railroad operations within a constrained urban corridor, creating a safer, more accessible, and better-connected waterfront environment.",
     ],
     scope: [
       "Roadway geometry, profiles and cross slopes",
