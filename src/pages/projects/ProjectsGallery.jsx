@@ -34,12 +34,16 @@ function Card({ p, onOpen }) {
     <a href={`/projects/${p.slug}`} className="pg-card" onClick={openHandler(onOpen, p)}>
       <div className="pg-card-media">
         {p.cardImage ? <CardPhoto img={p.cardImage} /> : <ProjectMedia project={p} />}
-        <span className="pg-card-cta" aria-hidden="true">
-          View project <span>→</span>
+        <span className="pg-card-go" aria-hidden="true">
+          <svg viewBox="0 0 16 16" width="16" height="16">
+            <path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
         </span>
       </div>
       <div className="pg-card-body">
-        <h2 className="pg-card-title">{p.title}</h2>
+        <h2 className="pg-card-title">
+          <span className="pg-card-title-text">{p.title}</span>
+        </h2>
         <span className="pg-card-arrow" aria-hidden="true">→</span>
       </div>
     </a>
