@@ -217,15 +217,12 @@ export const PROJECTS = [
     hero: { kind: "street", seed: 33 },
     cardImage: {
       file: "embarcadero-west",
-      alt: "Passenger train running in the street on Embarcadero West beside Jack London Square in Oakland",
-      kind: "location",
-      place: "Embarcadero West, Jack London Square, Oakland",
+      alt: "Concept rendering of the Broadway crossing at Embarcadero West, looking toward Jack London Square",
+      kind: "rendering",
+      place: "Broadway at Embarcadero West, Oakland",
       credit: {
-        title: "Amtrak California in Jack London Square",
-        author: "Thejudahrice",
-        license: "CC BY-SA 4.0",
-        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
-        source: "https://commons.wikimedia.org/wiki/File:Amtrak_California_in_Jack_London_Square.jpg",
+        title: "Broadway crossing concept rendering",
+        author: "JMA Civil",
       },
     },
     overview: [
