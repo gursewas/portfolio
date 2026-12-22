@@ -42,6 +42,7 @@ export const css = `
   color: inherit;
   text-decoration: none;
   outline: none;
+  cursor: pointer;
 }
 .pg-card-media {
   position: relative;
@@ -51,16 +52,66 @@ export const css = `
   background: #0a0a0a;
 }
 .pg-card-media .pg-photo { display: block; width: 100%; height: 100%; object-fit: cover; }
-.pg-card-media .dw-plate, .pg-card-media .pg-photo { transition: opacity 0.6s ease; opacity: 0.82; }
+/* Hover and keyboard focus: the image brightens and eases in slightly. */
+.pg-card-media .dw-plate, .pg-card-media .pg-photo {
+  opacity: 0.82;
+  transform: scale(1.001);
+  transition: opacity 0.6s ease, transform 1.2s var(--ease);
+}
 .pg-card:hover .dw-plate, .pg-card:hover .pg-photo,
-.pg-card:focus-visible .dw-plate, .pg-card:focus-visible .pg-photo { opacity: 1; }
+.pg-card:focus-visible .dw-plate, .pg-card:focus-visible .pg-photo { opacity: 1; transform: scale(1.03); }
 .pg-card:focus-visible .pg-card-media { outline: 1px solid #fff; outline-offset: 6px; }
-.pg-card-body { padding-top: 20px; max-width: 34em; }
+.pg-card-body {
+  padding-top: 20px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+}
 .pg-card-title {
   font-size: 19px;
   font-weight: 500;
   letter-spacing: -0.005em;
+  max-width: 34em;
 }
+/* "View project" sits in the image's lower corner over a light fade, so the
+   title below keeps its width and wrapping. */
+.pg-card-media::after {
+  content: "";
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0), rgba(0,0,0,0.45));
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+}
+.pg-card-cta {
+  position: absolute;
+  right: 18px;
+  bottom: 16px;
+  z-index: 1;
+  display: inline-flex;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fff;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 0.5s ease, transform 0.6s var(--ease);
+  pointer-events: none;
+}
+.pg-card:hover .pg-card-media::after, .pg-card:focus-visible .pg-card-media::after { opacity: 1; }
+.pg-card:hover .pg-card-cta, .pg-card:focus-visible .pg-card-cta { opacity: 1; transform: none; }
+/* Touch screens have no hover: a quiet arrow beside each title instead. */
+.pg-card-arrow { display: none; flex-shrink: 0; font-size: 17px; color: var(--muted); }
+@media (hover: none) {
+  .pg-card-arrow { display: inline; }
+  .pg-card-cta, .pg-card-media::after { display: none; }
+}
+
 
 /* ===== DRAWING PLATES ===== */
 .dw-plate { display: block; width: 100%; height: 100%; }
@@ -121,5 +172,7 @@ export const css = `
   .pg * { animation: none !important; transition-duration: 0.01ms !important; }
   .dw-d { stroke-dasharray: none; stroke-dashoffset: 0; }
   .dw-fade { opacity: 1; }
+  .pg-card:hover .pg-photo, .pg-card:focus-visible .pg-photo,
+  .pg-card:hover .dw-plate, .pg-card:focus-visible .dw-plate { transform: none; }
 }
 `;
