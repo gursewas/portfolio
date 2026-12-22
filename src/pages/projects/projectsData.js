@@ -134,8 +134,8 @@ export const PROJECTS = [
       },
     },
     overview: [
-      "Expansion of freight rail infrastructure at the Port of Stockton through two projects: the Long Lead Double Track (LLDT) and the McCloy Rail Classification Yard.",
-      "The new track had to be integrated with existing industrial properties, roadways, at-grade crossings and stormwater systems, while accommodating increased freight capacity and future industrial development.",
+      "The Long Lead Double Track (LLDT) and McCloy Rail Classification Yard projects expand freight rail infrastructure at the Port of Stockton to accommodate increased freight capacity and future industrial development.",
+      "Integrating the proposed rail infrastructure within an active industrial landscape required the regrading of adjacent industrial sites to accommodate new track elevations and connections. The design involved coordinating site grading, roadway geometry, at-grade crossings, and stormwater infrastructure to maintain industrial access, establish effective drainage patterns, and achieve seamless tie-ins to existing infrastructure.",
     ],
     scope: [
       "Large-scale industrial site grading",
