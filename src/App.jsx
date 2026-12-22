@@ -696,37 +696,48 @@ function App({ page = "home" }) {
           color: rgba(255,255,255,0.6);
           margin-bottom: 20px;
         }
-        /* Independent project: a quiet note under the bio, not a card */
+        /* Independent project: one quiet linked panel under the bio */
         .about-side {
+          display: block;
           margin-top: 28px;
-          padding-top: 20px;
-          border-top: 1px solid rgba(255,255,255,0.12);
+          padding: 20px 22px 22px;
+          background: rgba(255,255,255,0.035);
+          border: 1px solid rgba(255,255,255,0.1);
+          border-radius: 12px;
+          color: #fff;
+          text-decoration: none;
+          transition: background 0.3s ease, border-color 0.3s ease;
         }
+        .about-side:hover, .about-side:focus-visible {
+          background: rgba(255,255,255,0.06);
+          border-color: rgba(255,255,255,0.24);
+        }
+        .about-side:focus-visible { outline: 1px solid #fff; outline-offset: 4px; }
         .about-side-label {
           display: block;
           font-family: 'IBM Plex Mono', monospace;
           font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
-          color: rgba(255,255,255,0.4);
-          margin-bottom: 12px;
+          color: rgba(255,255,255,0.55);
+          margin-bottom: 14px;
         }
-        .about-side-link {
-          display: inline-flex; align-items: center; gap: 10px;
-          color: #fff; text-decoration: none;
-          font-size: 16px; font-weight: 500;
+        .about-side-row {
+          display: flex; align-items: center; gap: 12px;
         }
-        .about-side-mark { width: 22px; height: 22px; flex-shrink: 0; }
+        .about-side-mark { width: 28px; height: 28px; flex-shrink: 0; }
+        .about-side-name { font-size: 18px; font-weight: 500; letter-spacing: -0.005em; }
         .about-side-arrow {
-          font-size: 14px; color: rgba(255,255,255,0.5);
-          transition: transform 0.25s ease, color 0.25s ease;
+          width: 18px; height: 18px; margin-left: auto; flex-shrink: 0;
+          color: rgba(255,255,255,0.7);
+          transition: transform 0.3s ease, color 0.3s ease;
         }
-        .about-side-link:hover .about-side-arrow,
-        .about-side-link:focus-visible .about-side-arrow {
+        .about-side:hover .about-side-arrow, .about-side:focus-visible .about-side-arrow {
           color: #fff; transform: translate(2px, -2px);
         }
-        .about-side-link:focus-visible { outline: 1px solid #fff; outline-offset: 4px; }
-        .about-content .about-side-desc {
-          margin: 8px 0 0;
+        .about-side-desc {
+          display: block;
+          margin-top: 10px;
           font-size: 14px; line-height: 1.7;
+          color: rgba(255,255,255,0.72);
         }
 
         @media (max-width: 768px) {
@@ -1227,25 +1238,27 @@ function App({ page = "home" }) {
             <p>
               I am Gursewak Singh, a passionate professional with a strong focus on Civil Engineering and Programming. I enjoy combining technical expertise with problem-solving skills to design efficient, innovative solutions. I thrive on tackling challenging projects, continuously learning, and delivering high-quality results. Outside of work, I am curious, detail-oriented, and enjoy exploring new technologies and methods to expand my knowledge and capabilities, which led me to build CivilQuant.ai in my own time.
             </p>
-            <div className="about-side">
+            <a
+              className="about-side"
+              href="https://civilquant.ai/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <span className="about-side-label">Independent project</span>
-              <a
-                className="about-side-link"
-                href="https://civilquant.ai/"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <span className="about-side-row">
                 <svg className="about-side-mark" viewBox="0 0 32 32" aria-hidden="true">
                   <rect width="32" height="32" rx="7" fill="#0e7490" />
                   <path d="M7 22h18M7 16h18M10 10v14M22 10v14" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" />
                 </svg>
                 <span className="about-side-name">CivilQuant.ai</span>
-                <span className="about-side-arrow" aria-hidden="true">↗</span>
-              </a>
-              <p className="about-side-desc">
+                <svg className="about-side-arrow" viewBox="0 0 16 16" aria-hidden="true">
+                  <path d="M4.5 11.5l7-7M5.5 4.5h6v6" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </span>
+              <span className="about-side-desc">
                 A tool that reads civil engineering plan sets, finds the quantities, and links each one back to the sheet it came from.
-              </p>
-            </div>
+              </span>
+            </a>
           </div>
         </div>
 
