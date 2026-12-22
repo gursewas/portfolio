@@ -371,7 +371,7 @@ export const PROJECTS = [
         credit: "California High-Speed Rail Authority",
       },
     ],
-    roles: ["Senior project engineer"],
+    roles: ["Senior Project Engineer"],
     software: ["Civil 3D", "ArcGIS"],
   },
   {
