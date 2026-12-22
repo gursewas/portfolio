@@ -30,17 +30,13 @@ function projectFacts(p) {
   ].filter(([, v]) => v);
 }
 
-/* An authentic drawing, map or photo, with its image credit. Click to enlarge. */
+/* An authentic drawing, map or photo, shown on its own (captions and credits stay in the data). Click to enlarge. */
 function Figure({ fig, onOpen }) {
   return (
     <figure className="pd-fig">
       <button type="button" className="pd-fig-btn" onClick={(e) => onOpen(fig, e.currentTarget)} aria-label={`Enlarge: ${fig.alt}`}>
         <img src={fig.src} width={fig.width} height={fig.height} alt={fig.alt} loading="lazy" decoding="async" />
       </button>
-      <figcaption>
-        {fig.caption}
-        <span className="pd-credit"> Image: {fig.credit}</span>
-      </figcaption>
     </figure>
   );
 }
@@ -296,15 +292,12 @@ export default function ProjectDetail({ project: p, list, onClose, onNavigate })
       </article>
 
       {zoom && (
-        <div ref={lightboxRef} className="pd-zoom" role="dialog" aria-modal="true" aria-label={zoom.caption} onClick={closeZoom}>
+        <div ref={lightboxRef} className="pd-zoom" role="dialog" aria-modal="true" aria-label={zoom.alt} onClick={closeZoom}>
           <button type="button" className="pd-zoom-close" onClick={closeZoom}>
             Close
           </button>
           <figure onClick={(e) => e.stopPropagation()}>
             <img src={zoom.src} width={zoom.width} height={zoom.height} alt={zoom.alt} />
-            <figcaption>
-              {zoom.caption} <span className="pd-credit">Image: {zoom.credit}</span>
-            </figcaption>
           </figure>
         </div>
       )}

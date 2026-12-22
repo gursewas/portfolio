@@ -167,15 +167,6 @@ export const detailCss = `
   cursor: zoom-in;
 }
 .pd-fig-btn img { display: block; width: 100%; height: auto; }
-.pd-fig figcaption, .pd-zoom figcaption {
-  margin-top: 12px;
-  font-size: 13px;
-  font-weight: 400;
-  line-height: 1.6;
-  color: var(--muted);
-  max-width: 48em;
-}
-.pd-credit { white-space: nowrap; }
 
 /* Previous / next */
 .pd-nav {
@@ -263,8 +254,6 @@ export const detailCss = `
   .pd-scope.is-cols { columns: 1; }
   .pd-figs { margin-top: 36px; gap: 36px; }
   .pd-fig, .pd-fig + .pd-fig { margin-left: calc(-1 * var(--gutter)); margin-right: calc(-1 * var(--gutter)); }
-  .pd-fig figcaption { padding: 0 var(--gutter); }
-  .pd-credit { white-space: normal; }
   .pd-nav { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .pd-nav { margin-top: 80px; }
   .pd-nav-link.is-next { text-align: left; align-items: flex-start; }
