@@ -31,7 +31,7 @@ export const PROJECTS = [
   // ── JMA Civil (2024–2025) ─────────────────────────────────────────────
   {
     slug: "ace-ripon-passenger-platform",
-    title: "ACE Ripon Passenger Platform",
+    title: "Ripon Passenger Platform",
     discipline: "Transportation",
     summary: "A new passenger rail station within the Union Pacific Railroad corridor in Ripon.",
     location: "Ripon, CA",
@@ -114,7 +114,7 @@ export const PROJECTS = [
   },
   {
     slug: "port-of-stockton-rail-expansion",
-    title: "Port of Stockton Freight Rail Expansion",
+    title: "Port of Stockton",
     discipline: "Site Development",
     summary: "Long Lead Double Track and McCloy Rail Classification Yard at the Port of Stockton.",
     location: "Stockton, CA",
