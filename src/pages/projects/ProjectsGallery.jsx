@@ -37,7 +37,6 @@ function Card({ p, onOpen }) {
       </div>
       <div className="pg-card-body">
         <h2 className="pg-card-title">{p.title}</h2>
-        <p className="pg-card-disc">{p.discipline}</p>
       </div>
     </a>
   );

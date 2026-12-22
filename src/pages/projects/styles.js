@@ -60,11 +60,6 @@ export const css = `
   font-size: 19px;
   font-weight: 500;
   letter-spacing: -0.005em;
-  margin-bottom: 4px;
-}
-.pg-card-disc {
-  font-size: 13px;
-  color: var(--muted);
 }
 
 /* ===== DRAWING PLATES ===== */
