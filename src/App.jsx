@@ -706,12 +706,18 @@ function App({ page = "home" }) {
           border-radius: 12px;
           color: #fff;
           text-decoration: none;
-          transition: background 0.3s ease, border-color 0.3s ease;
+          cursor: pointer;
+          transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
         }
+        /* Hover inverts the panel to white (the software project cards go
+           white to black); the logo keeps its brand colours. */
         .about-side:hover, .about-side:focus-visible {
-          background: rgba(255,255,255,0.06);
-          border-color: rgba(255,255,255,0.24);
+          background: #fff;
+          border-color: #fff;
+          color: #000;
         }
+        .about-side:hover .about-side-label, .about-side:focus-visible .about-side-label { color: rgba(0,0,0,0.55); }
+        .about-side:hover .about-side-desc, .about-side:focus-visible .about-side-desc { color: rgba(0,0,0,0.72); }
         .about-side:focus-visible { outline: 1px solid #fff; outline-offset: 4px; }
         .about-side-label {
           display: block;
@@ -719,6 +725,7 @@ function App({ page = "home" }) {
           font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
           color: rgba(255,255,255,0.55);
           margin-bottom: 14px;
+          transition: color 0.3s ease;
         }
         .about-side-row {
           display: flex; align-items: center; gap: 12px;
@@ -731,13 +738,14 @@ function App({ page = "home" }) {
           transition: transform 0.3s ease, color 0.3s ease;
         }
         .about-side:hover .about-side-arrow, .about-side:focus-visible .about-side-arrow {
-          color: #fff; transform: translate(2px, -2px);
+          color: #000; transform: translate(2px, -2px);
         }
         .about-side-desc {
           display: block;
           margin-top: 10px;
           font-size: 14px; line-height: 1.7;
           color: rgba(255,255,255,0.72);
+          transition: color 0.3s ease;
         }
 
         @media (max-width: 768px) {
