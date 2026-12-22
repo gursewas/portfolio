@@ -696,6 +696,38 @@ function App({ page = "home" }) {
           color: rgba(255,255,255,0.6);
           margin-bottom: 20px;
         }
+        /* Independent project: a quiet note under the bio, not a card */
+        .about-side {
+          margin-top: 28px;
+          padding-top: 20px;
+          border-top: 1px solid rgba(255,255,255,0.12);
+        }
+        .about-side-label {
+          display: block;
+          font-family: 'IBM Plex Mono', monospace;
+          font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+          color: rgba(255,255,255,0.4);
+          margin-bottom: 12px;
+        }
+        .about-side-link {
+          display: inline-flex; align-items: center; gap: 10px;
+          color: #fff; text-decoration: none;
+          font-size: 16px; font-weight: 500;
+        }
+        .about-side-mark { width: 22px; height: 22px; flex-shrink: 0; }
+        .about-side-arrow {
+          font-size: 14px; color: rgba(255,255,255,0.5);
+          transition: transform 0.25s ease, color 0.25s ease;
+        }
+        .about-side-link:hover .about-side-arrow,
+        .about-side-link:focus-visible .about-side-arrow {
+          color: #fff; transform: translate(2px, -2px);
+        }
+        .about-side-link:focus-visible { outline: 1px solid #fff; outline-offset: 4px; }
+        .about-content .about-side-desc {
+          margin: 8px 0 0;
+          font-size: 14px; line-height: 1.7;
+        }
         .about-skills {
           margin-top: 32px;
           display: flex; gap: 8px; flex-wrap: wrap;
@@ -1208,8 +1240,27 @@ function App({ page = "home" }) {
           <div className="about-content">
             <h2>About Me</h2>
             <p>
-              I am Gursewak Singh, a passionate professional with a strong focus on Civil Engineering and Programming. I enjoy combining technical expertise with problem-solving skills to design efficient, innovative solutions. I thrive on tackling challenging projects, continuously learning, and delivering high-quality results. Outside of work, I am curious, detail-oriented, and enjoy exploring new technologies and methods to expand my knowledge and capabilities.
+              I am Gursewak Singh, a passionate professional with a strong focus on Civil Engineering and Programming. I enjoy combining technical expertise with problem-solving skills to design efficient, innovative solutions. I thrive on tackling challenging projects, continuously learning, and delivering high-quality results. Outside of work, I am curious, detail-oriented, and enjoy exploring new technologies and methods to expand my knowledge and capabilities, which led me to build CivilQuant.ai in my own time.
             </p>
+            <div className="about-side">
+              <span className="about-side-label">Independent project</span>
+              <a
+                className="about-side-link"
+                href="https://civilquant.ai/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg className="about-side-mark" viewBox="0 0 32 32" aria-hidden="true">
+                  <rect width="32" height="32" rx="7" fill="#0e7490" />
+                  <path d="M7 22h18M7 16h18M10 10v14M22 10v14" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" />
+                </svg>
+                <span className="about-side-name">CivilQuant.ai</span>
+                <span className="about-side-arrow" aria-hidden="true">↗</span>
+              </a>
+              <p className="about-side-desc">
+                A tool that reads civil engineering plan sets, finds the quantities, and links each one back to the sheet it came from.
+              </p>
+            </div>
             <div className="about-skills">
               {[
                 "Structural Analysis", "Seismic Design", "SAP2000", "ETABS",
