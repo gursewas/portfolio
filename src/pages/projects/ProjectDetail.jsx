@@ -26,7 +26,6 @@ function projectFacts(p) {
     ["Phase", p.phase],
     ["Value", p.value],
     [p.consultants?.length > 1 ? "Consultants" : "Consultant", list(p.consultants)],
-    ["Software", list(p.software)],
   ].filter(([, v]) => v);
 }
 

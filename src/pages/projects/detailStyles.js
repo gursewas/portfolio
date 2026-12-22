@@ -155,17 +155,19 @@ export const detailCss = `
 .pd-tags li { white-space: nowrap; }
 .pd-tags li::before { content: "·"; display: inline-block; width: 1.4em; text-align: center; color: var(--muted); }
 
-/* Figures: large, square-cornered, captioned */
+/* Figures: each drawing sits in a complete, closed frame */
 .pd-figs { margin-top: 48px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 48px; }
 .pd-fig { margin: 0; }
 .pd-fig-btn {
   display: block;
   width: 100%;
-  padding: 0;
-  border: 0;
-  background: var(--stone);
+  padding: 14px;
+  border: 1px solid #d3cfc8;
+  background: var(--paper);
   cursor: zoom-in;
+  transition: border-color 0.2s ease;
 }
+.pd-fig-btn:hover { border-color: #a9a49c; }
 .pd-fig-btn img { display: block; width: 100%; height: auto; }
 
 /* Previous / next */
@@ -253,7 +255,7 @@ export const detailCss = `
   .pd-section { margin-top: 56px; }
   .pd-scope.is-cols { columns: 1; }
   .pd-figs { margin-top: 36px; gap: 36px; }
-  .pd-fig, .pd-fig + .pd-fig { margin-left: calc(-1 * var(--gutter)); margin-right: calc(-1 * var(--gutter)); }
+  .pd-fig-btn { padding: 8px; }
   .pd-nav { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .pd-nav { margin-top: 80px; }
   .pd-nav-link.is-next { text-align: left; align-items: flex-start; }
