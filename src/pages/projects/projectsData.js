@@ -683,14 +683,11 @@ export const PROJECTS = [
     hero: { kind: "park", seed: 24 },
     cardImage: {
       file: "royer-park",
-      alt: "Concrete sidewalk ramp with tactile paving at a curb",
-      kind: "representative",
+      alt: "Steel truss pedestrian bridge and plaza at Royer Park in Roseville, with people walking and cycling",
+      kind: "location",
+      place: "Royer Park, Roseville",
       credit: {
-        title: "Long gradual sidewalk ramp to tactile paving and curb cut",
-        author: "Ezekielf",
-        license: "CC0",
-        licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
-        source: "https://commons.wikimedia.org/wiki/File:Long_gradual_sidewalk_ramp_to_tactile_paving_and_curb_cut_in_Colchester_VT.jpg",
+        title: "Royer Park bridge and plaza (photo supplied by the site owner)",
       },
     },
     overview: [
