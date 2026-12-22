@@ -1252,7 +1252,7 @@ function App({ page = "home" }) {
               target="_blank"
               rel="noopener noreferrer"
             >
-              <span className="about-side-label">Independent project</span>
+              <span className="about-side-label">Founder · Early-stage AI venture</span>
               <span className="about-side-row">
                 <svg className="about-side-mark" viewBox="0 0 32 32" aria-hidden="true">
                   <rect width="32" height="32" rx="7" fill="#0e7490" />
@@ -1264,7 +1264,7 @@ function App({ page = "home" }) {
                 </svg>
               </span>
               <span className="about-side-desc">
-                A tool that reads civil engineering plan sets, finds the quantities, and links each one back to the sheet it came from.
+                AI-assisted quantity takeoff for civil engineering. It reads entire plan sets, finds the quantities and traces every number to its source sheet, so engineers verify results instead of searching drawings.
               </span>
             </a>
           </div>
