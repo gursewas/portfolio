@@ -728,21 +728,6 @@ function App({ page = "home" }) {
           margin: 8px 0 0;
           font-size: 14px; line-height: 1.7;
         }
-        .about-skills {
-          margin-top: 32px;
-          display: flex; gap: 8px; flex-wrap: wrap;
-        }
-        .about-skill {
-          font-family: 'IBM Plex Mono', monospace;
-          font-size: 12px; padding: 6px 14px;
-          border: 1px solid rgba(255,255,255,0.12);
-          color: rgba(255,255,255,0.5);
-          transition: all 0.25s ease;
-        }
-        .about-skill:hover {
-          background: #fff; color: #000;
-          border-color: #fff;
-        }
 
         @media (max-width: 768px) {
           .about-inner {
@@ -948,7 +933,6 @@ function App({ page = "home" }) {
           .about-inner { padding: 0 16px; gap: 32px; }
           .about-image-wrap { border-radius: 12px; }
           .about-content p { font-size: 15px; line-height: 1.75; }
-          .about-skill { font-size: 11px; padding: 5px 10px; }
 
           /* CONTACT — tighten padding */
           .contact-section { padding: 56px 16px; }
@@ -1260,15 +1244,6 @@ function App({ page = "home" }) {
               <p className="about-side-desc">
                 A tool that reads civil engineering plan sets, finds the quantities, and links each one back to the sheet it came from.
               </p>
-            </div>
-            <div className="about-skills">
-              {[
-                "Structural Analysis", "Seismic Design", "SAP2000", "ETABS",
-                "Python", "React", "JavaScript", "AutoCAD", "Revit",
-                "Node.js", "SQL", "Git", "MATLAB",
-              ].map((s) => (
-                <span key={s} className="about-skill">{s}</span>
-              ))}
             </div>
           </div>
         </div>
