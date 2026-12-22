@@ -5,7 +5,7 @@
  * entries factual; do not add metrics, dates or outcomes the sources do not state.
  *
  * Fields
- *   discipline    shown on the card and in the detail meta line
+ *   discipline    shown in the detail meta line
  *   summary       one-sentence card description and detail subtitle
  *   overview      project description (paragraphs)
  *   scope         the overall project's engineering scope
