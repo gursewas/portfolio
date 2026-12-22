@@ -40,14 +40,14 @@ export const PROJECTS = [
     hero: { kind: "grading", seed: 31 },
     cardImage: {
       file: "ace-ripon",
-      alt: "Aerial view of the Ripon station site beside the Union Pacific tracks, the Main Street overcrossing and State Route 99",
-      kind: "location",
-      place: "Ripon station site, existing conditions (aerial)",
+      alt: "Plan of the Ripon Station site showing the platform beside the proposed track, the pedestrian overcrossing to South Industrial Avenue, the Main Street overcrossing and State Route 99",
+      kind: "plan",
+      place: "Ripon Station, environmental-phase preliminary plan (2018)",
       credit: {
-        title: "NAIP Plus orthoimagery, Ripon",
-        author: "USGS / USDA, The National Map",
-        license: "Public domain",
-        source: "https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer",
+        title: "ACE Extension Lathrop to Ceres/Merced EIR, Appendix C-7, sheet TT-D1018-LC",
+        author: "San Joaquin Regional Rail Commission",
+        license: "Public agency environmental document",
+        source: "https://d2j5fyfnufxt9o.cloudfront.net/wp-content/uploads/Appendix-C-7-Prelim-Engineering-Plans.pdf",
       },
     },
     overview: [
