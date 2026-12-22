@@ -158,15 +158,15 @@ export const PROJECTS = [
       },
       {
         src: "/projects/docs/port-stockton-mccloy-plan-profile.webp",
-        width: 2400,
-        height: 1539,
+        width: 2378,
+        height: 1530,
         alt: "McCloy Yard plan and profile sheet: four new tracks between Fyffe Street and McCloy Avenue, turnouts and curve data, a 4,300-foot underdrain, the limit of grading and the Track C profile",
         caption: "McCloy Yard plan and profile at 15% design (2021).",
         credit: "JMA Civil for the Port of Stockton",
       },
       {
         src: "/projects/docs/port-stockton-mccloy-sections.webp",
-        width: 2400,
+        width: 2356,
         height: 1539,
         alt: "McCloy Yard typical sections: four tracks on an underdrain and three tracks with a ditch, with 48:1 cross slopes, 2:1 side slopes, walkways and utility relocations",
         caption: "McCloy Yard typical sections at 15% design: underdrain and ditch options (2021).",
