@@ -1,6 +1,7 @@
 import { useState, useEffect, lazy, Suspense } from "react";
 import { useNavigate, useLocation } from "react-router-dom";
 import profileImg from "./assets/profile.png";
+import { fallToCivilQuant, prefetchCivilQuant } from "./civilquantFall";
 // Loaded on demand so the home page bundle stays small.
 const ProjectsGallery = lazy(() => import("./pages/projects/ProjectsGallery.jsx"));
 
@@ -220,7 +221,7 @@ function App({ page = "home" }) {
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@300;400;500&family=Barlow+Condensed:wght@800&display=swap');
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
         html { scroll-behavior: smooth; }
@@ -1249,8 +1250,10 @@ function App({ page = "home" }) {
             <a
               className="about-side"
               href="https://civilquant.ai/"
-              target="_blank"
-              rel="noopener noreferrer"
+              rel="noopener"
+              onClick={fallToCivilQuant}
+              onPointerEnter={() => prefetchCivilQuant()}
+              onFocus={() => prefetchCivilQuant()}
             >
               <span className="about-side-label">Founder · Early-stage AI venture</span>
               <span className="about-side-row">
