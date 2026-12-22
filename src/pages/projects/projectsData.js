@@ -208,7 +208,7 @@ export const PROJECTS = [
   },
   {
     slug: "embarcadero-west-rail-safety",
-    title: "Embarcadero West Rail Safety and Access Improvements",
+    title: "Embarcadero West Safety and Access Improvement",
     discipline: "Roadway Design",
     summary: "Roadway, crossing, accessibility and stormwater improvements along Oakland's waterfront.",
     location: "Oakland, CA",
@@ -300,7 +300,7 @@ export const PROJECTS = [
   },
   {
     slug: "california-high-speed-rail-cp4",
-    title: "California High-Speed Rail Construction Package 4",
+    title: "California High-Speed Rail",
     discipline: "Utility Relocation",
     summary: "Utility relocation design and as-built infrastructure assessment in Construction Package 4.",
     location: "Wasco and Shafter, CA",
