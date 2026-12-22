@@ -52,14 +52,18 @@ export const css = `
   background: #0a0a0a;
 }
 .pg-card-media .pg-photo { display: block; width: 100%; height: 100%; object-fit: cover; }
-/* Hover and keyboard focus: the image brightens and eases in slightly. */
+/* Hover and keyboard focus: the image brightens and zooms within its frame
+   (overflow hidden, transform only, so nothing around it moves). */
+.pg-card {
+  --hover: 320ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
 .pg-card-media .dw-plate, .pg-card-media .pg-photo {
   opacity: 0.82;
   transform: scale(1.001);
-  transition: opacity 0.6s ease, transform 1.2s var(--ease);
+  transition: opacity var(--hover), transform var(--hover);
 }
 .pg-card:hover .dw-plate, .pg-card:hover .pg-photo,
-.pg-card:focus-visible .dw-plate, .pg-card:focus-visible .pg-photo { opacity: 1; transform: scale(1.03); }
+.pg-card:focus-visible .dw-plate, .pg-card:focus-visible .pg-photo { opacity: 1; transform: scale(1.06); }
 .pg-card:focus-visible .pg-card-media { outline: 1px solid #fff; outline-offset: 6px; }
 .pg-card-body {
   padding-top: 20px;
@@ -74,44 +78,41 @@ export const css = `
   letter-spacing: -0.005em;
   max-width: 34em;
 }
-/* "View project" sits in the image's lower corner over a light fade, so the
-   title below keeps its width and wrapping. */
-.pg-card-media::after {
-  content: "";
+/* A small arrow disc turns into the image's upper corner. */
+.pg-card-go {
   position: absolute;
-  inset: 45% 0 0;
-  background: linear-gradient(to bottom, rgba(0,0,0,0), rgba(0,0,0,0.45));
-  opacity: 0;
-  transition: opacity 0.6s ease;
-  pointer-events: none;
-}
-.pg-card-cta {
-  position: absolute;
-  right: 18px;
-  bottom: 16px;
+  top: 16px;
+  right: 16px;
   z-index: 1;
-  display: inline-flex;
-  gap: 8px;
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: #fff;
-  white-space: nowrap;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  color: #000;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.22);
   opacity: 0;
-  transform: translateX(-8px);
-  transition: opacity 0.5s ease, transform 0.6s var(--ease);
+  transform: scale(0.6) rotate(-45deg);
+  transition: opacity var(--hover), transform var(--hover);
   pointer-events: none;
 }
-.pg-card:hover .pg-card-media::after, .pg-card:focus-visible .pg-card-media::after { opacity: 1; }
-.pg-card:hover .pg-card-cta, .pg-card:focus-visible .pg-card-cta { opacity: 1; transform: none; }
+.pg-card:hover .pg-card-go, .pg-card:focus-visible .pg-card-go { opacity: 1; transform: none; }
+/* The title underlines from the left, following each wrapped line. */
+.pg-card-title-text {
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding-bottom: 2px;
+  transition: background-size var(--hover);
+}
+.pg-card:hover .pg-card-title-text, .pg-card:focus-visible .pg-card-title-text { background-size: 100% 1px; }
 /* Touch screens have no hover: a quiet arrow beside each title instead. */
 .pg-card-arrow { display: none; flex-shrink: 0; font-size: 17px; color: var(--muted); }
 @media (hover: none) {
   .pg-card-arrow { display: inline; }
-  .pg-card-cta, .pg-card-media::after { display: none; }
+  .pg-card-go { display: none; }
 }
-
 
 /* ===== DRAWING PLATES ===== */
 .dw-plate { display: block; width: 100%; height: 100%; }
