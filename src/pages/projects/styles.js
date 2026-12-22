@@ -98,15 +98,6 @@ export const css = `
   pointer-events: none;
 }
 .pg-card:hover .pg-card-go, .pg-card:focus-visible .pg-card-go { opacity: 1; transform: none; }
-/* The title underlines from the left, following each wrapped line. */
-.pg-card-title-text {
-  background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-  padding-bottom: 2px;
-  transition: background-size var(--hover);
-}
-.pg-card:hover .pg-card-title-text, .pg-card:focus-visible .pg-card-title-text { background-size: 100% 1px; }
 /* Touch screens have no hover: a quiet arrow beside each title instead. */
 .pg-card-arrow { display: none; flex-shrink: 0; font-size: 17px; color: var(--muted); }
 @media (hover: none) {
