@@ -41,9 +41,7 @@ function Card({ p, onOpen }) {
         </span>
       </div>
       <div className="pg-card-body">
-        <h2 className="pg-card-title">
-          <span className="pg-card-title-text">{p.title}</span>
-        </h2>
+        <h2 className="pg-card-title">{p.title}</h2>
         <span className="pg-card-arrow" aria-hidden="true">→</span>
       </div>
     </a>
